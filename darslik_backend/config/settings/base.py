@@ -49,6 +49,7 @@ INSTALLED_APPS = [
     'apps.analytics',
     'apps.bot',
     'apps.gamification',
+    'apps.shop',
 ]
 
 MIDDLEWARE = [
@@ -128,6 +129,9 @@ STATIC_ROOT = os.path.join(BASE_DIR, env('STATIC_ROOT', default='staticfiles'))
 MEDIA_URL = env('MEDIA_URL', default='/media/')
 MEDIA_ROOT = os.path.join(BASE_DIR, env('MEDIA_ROOT', default='media'))
 
+# To'lov cheklari: ommaviy /media/ ichida turmaydi
+PRIVATE_MEDIA_ROOT = os.path.join(BASE_DIR, env('PRIVATE_MEDIA_ROOT', default='private_media'))
+
 # Video yuklash uchun (500MB gacha)
 DATA_UPLOAD_MAX_MEMORY_SIZE = 524288000
 FILE_UPLOAD_MAX_MEMORY_SIZE = 524288000
@@ -161,8 +165,8 @@ REST_FRAMEWORK = {
         'rest_framework.throttling.UserRateThrottle',
     ],
     'DEFAULT_THROTTLE_RATES': {
-        'anon': '100/day',
-        'user': '1000/day',
+        'anon': '3000/day',
+        'user': '10000/day',
         'login': '5/minute',
     },
 }

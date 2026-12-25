@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Uyga vazifa — MUTP</title>
+  <title>Uyga vazifa — Ustozxona</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
   <link rel="stylesheet" href="/assets/css/base.css">
   <style>
@@ -16,7 +16,7 @@
     .nav-left { display: flex; align-items: center; gap: 24px; }
     .back-btn { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 6px; transition: color 0.2s; }
     .back-btn:hover { color: white; }
-    .course-title-nav { font-weight: 700; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15px; }
+    .course-title-nav { font-weight: 700; font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; }
 
     /* Main Layout */
     .container { max-width: 800px; margin: 40px auto; padding: 0 20px; width: 100%; flex: 1; }
@@ -24,7 +24,7 @@
 
     /* Header */
     .hw-header { border-bottom: 1px solid var(--border); padding-bottom: 24px; margin-bottom: 32px; }
-    .hw-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 24px; color: var(--ink); margin-bottom: 12px; font-weight: 700; }
+    .hw-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; color: var(--ink); margin-bottom: 12px; font-weight: 700; }
     .hw-meta { display: flex; align-items: center; gap: 16px; font-size: 13px; color: var(--muted); }
     .badge { padding: 4px 12px; border-radius: 99px; font-weight: 600; font-size: 12px; }
     .badge.type-quiz { background: rgba(52, 152, 219, 0.1); color: var(--blue); }
@@ -37,7 +37,7 @@
     /* Quiz Styles */
     .hw-quiz-wrapper { display: flex; flex-direction: column; gap: 24px; }
     .quiz-question { padding: 24px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); }
-    .quiz-q-text { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 700; margin-bottom: 16px; color: var(--ink); }
+    .quiz-q-text { font-family: 'Bricolage Grotesque', sans-serif; font-size: 16px; font-weight: 700; margin-bottom: 16px; color: var(--ink); }
     .quiz-options { display: flex; flex-direction: column; gap: 10px; }
     .quiz-option { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 1px solid var(--border); border-radius: 10px; cursor: pointer; transition: all 0.2s; background: var(--white); font-weight: 500; font-size: 14px; }
     .quiz-option:hover { border-color: var(--duo-green); background: var(--duo-green-bg); }
@@ -61,16 +61,16 @@
     /* Result Card Styles */
     .hw-result-card { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 20px 0; }
     .hw-result-icon { font-size: 64px; }
-    .hw-result-card h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 22px; font-weight: 700; color: var(--ink); }
+    .hw-result-card h3 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700; color: var(--ink); }
     .hw-result-card p { font-size: 14px; color: var(--muted); max-width: 480px; line-height: 1.5; }
 
     /* Score Ring */
     .score-ring { position: relative; width: 120px; height: 120px; margin: 16px 0; }
     .score-ring svg { width: 120px; height: 120px; }
-    .score-ring span { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 24px; font-weight: 700; font-family: 'Plus Jakarta Sans', sans-serif; color: var(--ink); }
+    .score-ring span { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 24px; font-weight: 700; font-family: 'Bricolage Grotesque', sans-serif; color: var(--ink); }
 
     .teacher-feedback-box { width: 100%; border: 1px solid var(--border); border-radius: 12px; padding: 24px; background: var(--surface); text-align: left; margin: 16px 0; }
-    .teacher-feedback-box h4 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15px; font-weight: 700; margin-bottom: 8px; color: var(--ink); }
+    .teacher-feedback-box h4 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; font-weight: 700; margin-bottom: 8px; color: var(--ink); }
     .teacher-feedback-box p { color: var(--ink-2); font-size: 14px; max-width: 100%; }
 
     .btn-hero { background: var(--duo-green); color: white; border: none; padding: 14px 28px; border-radius: 14px; font-size: 15px; font-weight: 700; cursor: pointer; transition: transform 0.1s; display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 0 var(--duo-green-dark); }
@@ -78,6 +78,7 @@
     .btn-secondary { background: var(--surface-2); color: var(--ink); border: 1px solid var(--border); padding: 14px 28px; border-radius: 14px; font-size: 15px; font-weight: 600; cursor: pointer; text-decoration: none; text-align: center; transition: background 0.2s; }
     .btn-secondary:hover { background: var(--border); }
   </style>
+  <link rel="stylesheet" href="/assets/css/shell.css">
 </head>
 <body>
 
@@ -161,5 +162,6 @@
   <script src="/assets/js/app.js"></script>
   <script src="/assets/js/animations.js"></script>
   <script src="/assets/js/homework.js"></script>
+<script src="/assets/js/u.js"></script>
 </body>
 </html>

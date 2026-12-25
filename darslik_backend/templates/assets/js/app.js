@@ -232,7 +232,7 @@ const App = {
       position: fixed; top: 0; left: 0; width: 100%; height: 100%;
       background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(8px);
       display: flex; align-items: center; justify-content: center; z-index: 10000;
-      font-family: 'Plus Jakarta Sans', sans-serif; opacity: 0; transition: opacity 0.2s ease;
+      font-family: 'Bricolage Grotesque', sans-serif; opacity: 0; transition: opacity 0.2s ease;
     `;
 
     modal.innerHTML = `

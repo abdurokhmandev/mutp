@@ -1,0 +1,63 @@
+/* O'quvchi kabineti: dastgohdagi mato */
+.btn.glass { background: rgb(255 255 255 / .13); color: var(--cream); box-shadow: none; } .btn.glass:hover { background: rgb(255 255 255 / .22); }
+.side-end { margin-top: auto; padding: 12px 10px 18px; display: grid; gap: 2px; } .side-end a { display: flex; align-items: center; gap: 11px; padding: 9px 10px; border-radius: var(--r); text-decoration: none; font-size: .93rem; opacity: .82; } .side-end a:hover { opacity: 1; background: rgb(255 255 255 / .1); }
+.main-link { text-decoration: none; font-weight: 500; } .main-link:hover { text-decoration: underline; }
+
+.weave { display: block; height: 14px; width: 100%; border-radius: 4px; overflow: hidden; background: repeating-linear-gradient(90deg, var(--line) 0 2px, transparent 2px 5px); } .weave i { display: block; height: 100%; background-size: 150px auto; background-position: 0 40%; transition: width .8s cubic-bezier(.2, .8, .2, 1); }
+.yearcloth { width: 100%; min-width: 460px; height: auto; display: block; } .yearcloth .bare { fill: #e2e9e4; } .yearcloth text { font: 500 9.5px var(--text); fill: var(--mute); }
+.week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 7px; } .week li { display: grid; gap: 6px; justify-items: center; font-size: .82rem; color: var(--mute); } .week i { width: 100%; aspect-ratio: 1 / 1.25; border-radius: 9px; background: #e2e9e4; background-size: 700% auto; } .week .on { color: var(--ink); font-weight: 600; } .week .on i { box-shadow: 0 3px 0 color-mix(in oklab, var(--main), #000 40%); } .week .now i { outline: 2px solid var(--main); outline-offset: 2px; }
+.goal details .stack { margin-top: 12px; } .goal summary { cursor: pointer; }
+.nums { display: flex; gap: 6px; } .nums label { position: relative; flex: 1; } .nums input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; } .nums span { display: grid; place-items: center; height: 40px; border-radius: 9px; background: var(--wash); font-weight: 600; } .nums :checked + span { background: var(--main); color: #fff; } .nums :focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px; }
+.date { flex: none; width: 46px; padding: 6px 0; border-radius: 11px; background: var(--wash); display: grid; justify-items: center; font-size: .76rem; line-height: 1.15; } .date b { font: 600 1.15rem/1 var(--display); }
+.todo .shut { color: var(--mute); } .todo .here .main-link { font-weight: 700; } .todo .here .ring { border: 6px solid var(--main); } .plan { display: grid; gap: 18px; } .plan .todo { margin-top: 12px; }
+.course.mine h3 { font-size: 1.12rem; } .course.mine .book { aspect-ratio: 16 / 10; }
+.cert-mini .cloth { aspect-ratio: 3 / 2; } .cert-mini .cloth span { position: absolute; inset: 12%; background: var(--paper); border-radius: 10px; display: grid; place-content: center; text-align: center; gap: 4px; padding: 10px; font-size: .84rem; color: var(--mute); } .cert-mini strong { font: 800 1.5rem/1 var(--display); color: var(--ink); }
+.notes { columns: 320px; column-gap: 18px; } .notes .card { break-inside: avoid; margin-bottom: 18px; } .notes .text { white-space: pre-line; overflow-wrap: anywhere; max-height: 15em; overflow: hidden; -webkit-mask: linear-gradient(#000 80%, transparent); mask: linear-gradient(#000 80%, transparent); margin-top: 6px; }
+.cal { display: grid; } .cal [role=row] { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); } .cal [role=columnheader] { padding: 0 8px 8px; font-size: .84rem; color: var(--mute); } .cal [role=cell] { min-height: 86px; padding: 7px; border-top: 1px solid var(--line); display: grid; gap: 4px; align-content: start; min-width: 0; } .cal b { width: 28px; height: 28px; display: grid; place-items: center; font-weight: 500; border-radius: 8px; font-size: .92rem; } .cal .did b { background: color-mix(in oklab, var(--main), #fff 78%); font-weight: 600; } .cal .today b { background: var(--main); color: #fff; } .cal .other b { opacity: .4; }
+.ev { font-size: .76rem; line-height: 1.25; padding: 3px 6px; border-radius: 6px; text-decoration: none; background: color-mix(in oklab, var(--main), #fff 85%); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ev.end { background: var(--bad-wash); } .ev.start { background: var(--gold); color: #1d2a10; }
+@media (max-width: 720px) { .cal [role=cell] { min-height: 56px; padding: 4px 2px; justify-items: center; } .ev { font-size: 0; width: 8px; height: 8px; padding: 0; border-radius: 50%; background: var(--main); } }
+.notepad { display: grid; gap: 12px; padding: 20px 22px; border-radius: var(--R); background: #fffdf6; box-shadow: 0 0 0 1px #efe0b4, 0 4px 0 #efe0b4; } .notepad textarea { border: 0; background: repeating-linear-gradient(transparent 0 31px, #ecdcae 31px 32px) local; line-height: 32px; min-height: 160px; field-sizing: content; padding: 0; width: 100%; resize: vertical; } .notepad textarea:focus { outline: 0; } .notepad:focus-within { box-shadow: 0 0 0 2px var(--ink); } .notepad .small { color: #6b5a24; }
+.sign { display: grid; gap: 2px; text-align: left; } .sign i { font: italic 500 1.5rem/1.2 'Literata Variable', serif; }
+.toc .weave { width: auto; margin: 8px 20px 6px; }
+
+/* Ustoz peshtaxtasi: kurslar kitob bo'lib turadi */
+
+/* Dars boshi: kurs matosi, har dars bir bo'lak */
+.lhead { color: var(--cream); background: radial-gradient(90% 160% at 85% 110%, color-mix(in oklab, var(--main), var(--deep) 20%), var(--deep) 72%); padding: clamp(28px, 4.4vw, 60px) clamp(18px, 5vw, 80px) 0; overflow: hidden; }
+.lhead > div { max-width: 760px; margin: 0 auto; display: grid; gap: 10px; } .lhead p { opacity: .85; } .lhead h1 { font-size: clamp(1.9rem, 4.2vw, 3.2rem); letter-spacing: -.01em; line-height: 1; overflow-wrap: anywhere; }
+.strip { display: flex; height: 104px; margin: 6px -6% -10px; transform: perspective(520px) rotateX(46deg); transform-origin: 50% 100%; }
+.strip span { flex: 1; min-width: 0; position: relative; background: repeating-linear-gradient(0deg, rgb(255 246 228 / .5) 0 1.5px, transparent 1.5px 8px); }
+.strip i { position: absolute; inset: 0; background-repeat: no-repeat; }
+.strip .now { z-index: 1; } .strip .now::after { content: ''; position: absolute; inset: -5px 0; border: 3px solid var(--gold); border-radius: 5px; }
+.learn .lesson { padding-top: clamp(28px, 4vw, 48px); }
+
+/* Sertifikat o'ramdan yoyiladi */
+.rod { position: absolute; z-index: 3; left: -16px; right: -16px; height: 40px; top: -20px; border-radius: 6px; background: linear-gradient(rgb(0 0 0 / .45), rgb(255 255 255 / .38) 28%, transparent 46%, rgb(0 0 0 / .6)), var(--cloth) 0 0 / 210px auto; box-shadow: 0 16px 20px -10px rgb(0 0 0 / .5); }
+.rod.low { top: calc(100% - 20px); }
+.rod::before, .rod::after { content: ''; position: absolute; top: 9px; width: 20px; height: 22px; background: linear-gradient(#6f3f16, #e2ab66 32%, #a8682c 60%, #5b3210); } .rod::before { right: 100%; border-radius: 9px 0 0 9px; } .rod::after { left: 100%; border-radius: 0 9px 9px 0; }
+.seal { position: absolute; z-index: 2; right: clamp(4px, 5%, 56px); top: 96px; width: clamp(130px, 21vw, 210px); aspect-ratio: 1; }
+@media (max-width: 720px) { .unroll { margin-inline: 14px; } .rod { left: -10px; right: -10px; } .rod::before, .rod::after { width: 12px; } .seal { top: 74px; } }
+.cheer { position: fixed; inset: 0; width: 100vw; height: 100dvh; z-index: 300; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes unroll { from { clip-path: inset(0 -60px 100%); } to { clip-path: inset(0 -60px 0); } }
+  @keyframes rod-down { from { top: -8px; background-position: 0 0, 0 0; } to { background-position: 0 0, 0 -900px; } }
+  @keyframes weave-in { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+  @keyframes strip-in { from { transform: perspective(520px) rotateX(82deg); opacity: 0; } }
+  @keyframes grow { from { transform: scaleY(0); } }
+  .cert { animation: unroll 1.7s cubic-bezier(.45, .05, .2, 1) .25s backwards; } .rod.low { animation: rod-down 1.7s cubic-bezier(.45, .05, .2, 1) .25s backwards; }
+  .strip { animation: strip-in .8s cubic-bezier(.2, .8, .2, 1) backwards; } .strip .fresh { animation: weave-in 1.4s cubic-bezier(.5, 0, .2, 1) .7s backwards; }
+  .bars b { transform-origin: 50% 100%; animation: grow .7s cubic-bezier(.2, .8, .2, 1) backwards; }
+}
+@media print { .rod { display: none; } }
+
+/* Ustoz bosh sahifasi: pul va o'quvchilar bir qarashda */
+
+.jobs { display: grid; gap: 10px; } .jobs a { display: flex; align-items: center; gap: 16px; padding: 12px 18px 12px 12px; border-radius: 16px; background: var(--paper); box-shadow: 0 4px 0 #ecd9a6, 0 0 0 1px #ecd9a6; text-decoration: none; font-weight: 500; translate: 0 -2px; transition: translate .12s, box-shadow .12s; } .jobs a:hover { translate: 0 -3px; box-shadow: 0 5px 0 #ecd9a6, 0 0 0 1px #ecd9a6; } .jobs a:active { translate: 0 2px; box-shadow: 0 0 0 1px #ecd9a6; } .jobs b { min-width: 48px; height: 48px; padding: 0 8px; display: grid; place-items: center; border-radius: 12px; background: var(--gold); color: #1d2a10; font: 600 1.4rem/1 var(--display); } .jobs span { flex: 1; }
+.feed { position: relative; display: grid; } .feed li { position: relative; display: flex; align-items: center; gap: 14px; padding: 10px 0; } .feed .grow { flex: 1; min-width: 0; } .feed li:not(:last-child)::before { content: ''; position: absolute; left: 18px; top: 50%; height: 100%; width: 2px; background: var(--line); } .feed .ava { position: relative; box-shadow: 0 0 0 4px var(--paper); }
+.gain { color: #0b6b45; white-space: nowrap; } .feed .dot { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #cfeceb; color: #04505a; } .feed .done .dot { background: #fdecc0; color: #6b4300; }
+.card.share { background: var(--gold); color: #1d2a10; } .share .addr { font: 600 1.3rem/1.15 var(--display); letter-spacing: -.01em; overflow-wrap: anywhere; }
+
+.mini { width: 58px; height: 46px; flex: none; border-radius: 10px; overflow: hidden; } .mini img { width: 100%; height: 100%; object-fit: cover; }
+.job { width: 42px; height: 42px; flex: none; border-radius: 12px; display: grid; place-items: center; background: #d9e2fb; color: #1f3b82; } .job.retry { background: #fdecc0; color: #6b4300; } .job.done { background: #cfeceb; color: #04505a; } .job.failed { background: #fbded7; color: #8f2210; } .job.waiting { background: var(--wash); color: var(--mute); }
+.score-lane { display: grid; grid-template-columns: 48px minmax(60px, 130px); gap: 10px; align-items: center; } @media (max-width: 720px) { .score-lane { grid-template-columns: auto; } .score-lane .lane { display: none; } }
+@media (max-width: 620px) { .feed li { flex-wrap: wrap; } .feed .grow { flex-basis: calc(100% - 100px); } .feed .gain { flex-basis: 100%; padding-left: 52px; margin-top: -8px; } }

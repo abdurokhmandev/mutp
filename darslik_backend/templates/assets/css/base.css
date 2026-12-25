@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════
-   DARSLIK.UZ — Duolingo-Style Design System
+   Ustozxona — Duolingo-Style Design System
    ══════════════════════════════════════════════════ */
 
 /* ── RESET ── */
@@ -7,11 +7,11 @@
 
 /* ── ROOT VARIABLES ── */
 :root {
-  --primary:       #2563EB;
-  --primary-hover: #1D4ED8;
-  --primary-light: #EFF6FF;
-  --primary-mid:   #DBEAFE;
-  --primary-text:  #1D4ED8;
+  --primary:       #3B27D6;
+  --primary-hover: #2A1BA6;
+  --primary-light: #F0EEFD;
+  --primary-mid:   #E4E0FF;
+  --primary-text:  #2A1BA6;
 
   --success:       #16A34A;
   --success-light: #F0FDF4;
@@ -22,7 +22,7 @@
   --purple:        #7C3AED;
   --purple-light:  #FAF5FF;
 
-  --ink:           #0F172A;
+  --ink:           #17142B;
   --ink-mid:       #374151;
   --ink-soft:      #6B7280;
   --ink-faint:     #9CA3AF;
@@ -39,7 +39,7 @@
   --sh-sm: 0 1px 3px rgba(0,0,0,.08);
   --sh-md: 0 4px 12px rgba(0,0,0,.08);
 
-  --f-sans: 'Inter', system-ui, sans-serif;
+  --f-sans: 'Golos Text', system-ui, sans-serif;
 
   /* Legacy mappings for safety */
   --duo-green: var(--primary);
@@ -91,7 +91,7 @@
   --ink-faint:     #64748B;
   --line:          #334155;
   --line-soft:     #1E293B;
-  --surface:       #0F172A;
+  --surface:       #17142B;
   --white:         #1E293B;
 
   --duo-green-bg: #1E293B;
@@ -107,10 +107,10 @@
 }
 
 /* ── TYPOGRAPHY ── */
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Golos+Text:wght@400;500;600;700&display=swap');
 
 body {
-  font-family: 'Inter', -apple-system, system-ui, sans-serif;
+  font-family: 'Golos Text', -apple-system, system-ui, sans-serif;
   color: var(--ink);
   background: var(--white);
   overflow-x: hidden;
@@ -118,7 +118,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-family: 'Bricolage Grotesque', 'Golos Text', sans-serif;
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.02em;
@@ -410,7 +410,7 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 800;
   color: var(--primary);
   letter-spacing: -0.02em;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Bricolage Grotesque', sans-serif;
 }
 .stat-label {
   font-size: 12px;
@@ -500,7 +500,7 @@ h1, h2, h3, h4, h5, h6 {
   background: var(--surface);
   outline: none;
   transition: border-color var(--transition), box-shadow var(--transition);
-  font-family: 'Inter', sans-serif;
+  font-family: 'Golos Text', sans-serif;
   font-weight: 500;
 }
 .search-wrap input:focus {
@@ -573,12 +573,12 @@ h1, h2, h3, h4, h5, h6 {
   position: relative;
   border-bottom: 0.5px solid var(--line);
 }
-.thumb-blue   { background: #EFF6FF; }
+.thumb-blue   { background: #F0EEFD; }
 .thumb-green  { background: #F0FDF4; }
 .thumb-amber  { background: #FFFBEB; }
 .thumb-purple { background: #FAF5FF; }
 .thumb-rose, .thumb-pink { background: #FEF2F2; }
-.thumb-sky { background: #EFF6FF; }
+.thumb-sky { background: #F0EEFD; }
 .thumb-orange { background: #FFFBEB; }
 
 .course-badge-abs {
@@ -776,7 +776,7 @@ h1, h2, h3, h4, h5, h6 {
   margin-bottom: 18px;
   border: 4px solid var(--white);
   box-shadow: 0 4px 0 var(--primary-hover), 0 0 0 2px var(--primary-mid);
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Bricolage Grotesque', sans-serif;
 }
 .step-title {
   font-size: 16px;
@@ -841,7 +841,7 @@ h1, h2, h3, h4, h5, h6 {
   gap: 20px;
 }
 .tms { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-.tms-num { font-size: 16px; font-weight: 800; color: var(--primary); font-family: 'Plus Jakarta Sans', sans-serif; }
+.tms-num { font-size: 16px; font-weight: 800; color: var(--primary); font-family: 'Bricolage Grotesque', sans-serif; }
 .tms-label { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
 
 /* ══════════════════════════════════════════════════
@@ -947,7 +947,7 @@ h1, h2, h3, h4, h5, h6 {
   border-radius: var(--radius-sm);
   padding: 14px;
 }
-.t-stat-num { font-size: 20px; font-weight: 800; color: #93c5fd; margin-bottom: 2px; font-family: 'Plus Jakarta Sans', sans-serif; }
+.t-stat-num { font-size: 20px; font-weight: 800; color: #93c5fd; margin-bottom: 2px; font-family: 'Bricolage Grotesque', sans-serif; }
 .t-stat-label { font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.4); text-transform: uppercase; }
 
 /* ══════════════════════════════════════════════════
@@ -1027,7 +1027,7 @@ h1, h2, h3, h4, h5, h6 {
   text-align: left;
   gap: 12px;
   transition: background var(--transition);
-  font-family: 'Inter', sans-serif;
+  font-family: 'Golos Text', sans-serif;
 }
 .faq-q:hover { background: var(--surface); }
 .faq-icon {
@@ -1107,7 +1107,7 @@ h1, h2, h3, h4, h5, h6 {
   font-size: 20px;
   font-weight: 600;
   color: var(--ink);
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Bricolage Grotesque', sans-serif;
   margin-bottom: 12px;
   text-decoration: none;
 }
@@ -1185,7 +1185,7 @@ h1, h2, h3, h4, h5, h6 {
   background: var(--white);
   outline: none;
   transition: border-color var(--transition), box-shadow var(--transition);
-  font-family: 'Inter', sans-serif;
+  font-family: 'Golos Text', sans-serif;
   font-weight: 500;
 }
 .form-control:focus {
@@ -1444,8 +1444,8 @@ select.form-control { cursor: pointer; }
     font-weight: 500;
 }
 .toast-info {
-    background: #EFF6FF;
-    color: #1D4ED8;       /* Ko'k, aniq kontrast */
+    background: #F0EEFD;
+    color: #2A1BA6;       /* Ko'k, aniq kontrast */
     border: 1px solid #BFDBFE;
     font-weight: 500;
 }

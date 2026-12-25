@@ -62,7 +62,7 @@ const ProfilePage = {
     if (infoList) {
       let html = `
         <div class="info-item"><i class="ti ti-mail"></i> ${user.email}</div>
-        <div class="info-item"><i class="ti ti-calendar"></i> MUTP a'zosi</div>
+        <div class="info-item"><i class="ti ti-calendar"></i> Ustozxona a'zosi</div>
       `;
       if (user.role === 'teacher') {
         html += `

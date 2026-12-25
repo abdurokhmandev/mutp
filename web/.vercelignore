@@ -1,0 +1,8 @@
+# Lokal baza va yuklangan cheklar hostingga ketmasin
+.data
+.next
+node_modules
+.env*
+.claude
+*.tsbuildinfo
+test

@@ -1,520 +1,302 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ustoz CRM — MUTP</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --bg: #F8F8F7;
-      --surface: #FFFFFF;
-      --border: rgba(0,0,0,0.08);
-      --border-md: rgba(0,0,0,0.12);
-      --text: #1F2937;
-      --text-2: #4B5563;
-      --text-3: #9CA3AF;
-      --purple: #2563EB;
-      --purple-light: #EFF6FF;
-      --green: #16A34A;
-      --green-light: #F0FDF4;
-      --green-mid: #22C55E;
-      --amber: #D97706;
-      --amber-light: #FFFBEB;
-      --duo-green: #2563EB;
-      --duo-green-dark: #1D4ED8;
-      --duo-green-bg: #EFF6FF;
-      --duo-green-light: #3B82F6;
-      --red: #DC2626;
-      --red-light: #FEF2F2;
-      --red-mid: #EF4444;
-      --teal-light: #F0FDFA;
-      --teal: #0D9488;
-      --teal-mid: #14B8A6;
-    }
-    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); }
-    h1, h2, h3, h4, h5, h6 { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; }
-    .crm { display: flex; height: 100vh; min-height: 700px; }
-
-    /* ── Sidebar ── */
-    .sidebar { width: 220px; background: var(--surface); border-right: 2px solid var(--border); display: flex; flex-direction: column; padding: 20px 0; flex-shrink: 0; }
-    .logo { padding: 0 20px 20px; display: flex; align-items: center; gap: 8px; border-bottom: 2px solid var(--border); margin-bottom: 8px; }
-    .logo-mark { width: 28px; height: 28px; background: var(--purple); border-radius: 16px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 13px; }
-    .logo-text { font-size: 14px; font-weight: 500; color: var(--text); }
-    .nav-section { font-size: 11px; color: var(--text-3); padding: 16px 20px 6px; text-transform: uppercase; letter-spacing: 0.06em; }
-    .nav-item { display: flex; align-items: center; gap: 10px; padding: 9px 20px; font-size: 13px; color: var(--text-2); cursor: pointer; border-left: 2px solid transparent; transition: all .15s; text-decoration: none; }
-    .nav-item:hover { background: var(--bg); color: var(--text); }
-    .nav-item.active { background: var(--bg); color: var(--purple); border-left-color: var(--purple); font-weight: 500; }
-    .nav-item i { font-size: 16px; width: 18px; flex-shrink: 0; }
-    .sidebar-bottom { margin-top: auto; padding: 16px 20px; border-top: 2px solid var(--border); }
-    .teacher-card { display: flex; align-items: center; gap: 10px; }
-    .av-sm { width: 32px; height: 32px; border-radius: 50%; background: var(--purple-light); color: var(--purple); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 500; flex-shrink: 0; }
-    .teacher-name { font-size: 13px; font-weight: 500; }
-    .teacher-role { font-size: 11px; color: var(--text-2); }
-
-    /* ── Main ── */
-    .main { flex: 1; overflow-y: auto; display: flex; flex-direction: column; }
-    .topbar { background: var(--surface); border-bottom: 2px solid var(--border); padding: 0 28px; height: 56px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
-    .page-title { font-size: 16px; font-weight: 700; }
-    .page-sub { font-size: 12px; color: var(--text-2); margin-top: 2px; }
-    .topbar-right { display: flex; align-items: center; gap: 10px; }
-    .btn-add { background: var(--duo-green); color: #fff; border: none; border-radius: 16px; padding: 7px 14px; font-size: 13px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 6px; box-shadow: 0 4px 0 var(--duo-green-dark); }
-    .btn-add:hover { background: var(--duo-green-dark); }
-    .btn-icon { background: transparent; border: 2px solid var(--border-md); border-radius: 16px; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text-2); font-size: 16px; position: relative; }
-    .btn-icon:hover { background: var(--bg); }
-    .notif-dot { position: absolute; top: 6px; right: 7px; width: 6px; height: 6px; background: #D85A30; border-radius: 50%; }
-    .content { padding: 24px 28px; display: flex; flex-direction: column; gap: 20px; }
-
-    /* ── Metrics ── */
-    .metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-    .metric { background: var(--surface); border: 2px solid var(--border); border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
-    .metric-header { display: flex; align-items: center; justify-content: space-between; }
-    .metric-icon { width: 34px; height: 34px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 17px; }
-    .metric-badge { font-size: 11px; padding: 3px 8px; border-radius: 99px; font-weight: 500; }
-    .badge-up { background: var(--teal-light); color: var(--teal); }
-    .badge-warn { background: var(--amber-light); color: var(--amber); }
-    .metric-val { font-size: 22px; font-weight: 700; line-height: 1; }
-    .metric-label { font-size: 12px; color: var(--text-2); }
-
-    /* ── Two Column ── */
-    .two-col { display: grid; grid-template-columns: 1fr 340px; gap: 20px; align-items: start; }
-    .left-col { display: flex; flex-direction: column; gap: 20px; }
-    .right-col { display: flex; flex-direction: column; gap: 20px; }
-
-    /* ── Card ── */
-    .card { background: var(--surface); border: 2px solid var(--border); border-radius: 16px; overflow: hidden; }
-    .card-head { padding: 14px 20px; border-bottom: 2px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
-    .card-head-title { font-size: 14px; font-weight: 700; }
-    .tab-row { display: flex; gap: 0; }
-    .tab { padding: 6px 14px; font-size: 12px; cursor: pointer; color: var(--text-2); border-bottom: 2px solid transparent; transition: all .15s; }
-    .tab.on { color: var(--purple); border-bottom-color: var(--purple); font-weight: 500; }
-
-    /* ── Table ── */
-    table { width: 100%; border-collapse: collapse; }
-    thead th { padding: 10px 20px; font-size: 11px; color: var(--text-2); text-align: left; background: var(--bg); text-transform: uppercase; letter-spacing: 0.04em; font-weight: 500; }
-    tbody tr { border-bottom: 2px solid var(--border); cursor: pointer; }
-    tbody tr:last-child { border-bottom: none; }
-    tbody tr:hover td { background: var(--bg); }
-    tbody td { padding: 12px 20px; font-size: 13px; vertical-align: middle; }
-    .course-name { display: flex; align-items: center; gap: 10px; }
-    .course-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
-    .course-meta { font-size: 11px; color: var(--text-2); margin-top: 2px; }
-    .rating { display: flex; align-items: center; gap: 4px; font-size: 13px; }
-    .pill { padding: 3px 9px; border-radius: 99px; font-size: 11px; font-weight: 500; }
-    .pill-green { background: var(--teal-light); color: var(--teal); }
-    .pill-amber { background: var(--amber-light); color: var(--amber); }
-    .action-link { color: var(--purple); font-size: 12px; cursor: pointer; background: none; border: none; padding: 0; }
-
-    /* ── Students ── */
-    .student-list { padding: 0 20px; }
-    .student-item { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 2px solid var(--border); }
-    .student-item:last-child { border-bottom: none; }
-    .st-av { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 500; flex-shrink: 0; }
-    .st-name { font-size: 13px; font-weight: 500; }
-    .st-course { font-size: 11px; color: var(--text-2); }
-    .prog-wrap { width: 60px; text-align: right; }
-    .prog-pct { font-size: 11px; font-weight: 500; }
-    .prog-bar { height: 4px; border-radius: 99px; background: var(--bg); margin-top: 4px; overflow: hidden; }
-    .prog-fill { height: 100%; border-radius: 99px; }
-
-    /* Notifications Dropdown */
-    .notif-item { display: flex; gap: 12px; padding: 12px 16px; border-bottom: 2px solid var(--border); cursor: pointer; transition: background 0.2s; }
-    .notif-item:hover { background: var(--bg); }
-    .notif-item.unread { background: var(--duo-green-bg); }
-    .notif-type-icon { font-size: 20px; flex-shrink: 0; }
-    .notif-text { display: flex; flex-direction: column; gap: 4px; }
-    .notif-title { font-size: 13px; font-weight: 700; color: var(--text); }
-    .notif-msg { font-size: 12px; color: var(--text-2); line-height: 1.4; }
-    .notif-time { font-size: 10px; color: var(--text-2); }
-
-    /* Teacher Homework Cards & Modal */
-    .teacher-hw-row { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 2px solid var(--border); transition: background 0.2s; }
-    .teacher-hw-row:hover { background: var(--bg); }
-    .teacher-hw-row:last-child { border-bottom: none; }
-    .teacher-hw-info { display: flex; flex-direction: column; gap: 4px; }
-    .teacher-hw-title { font-size: 14px; font-weight: 700; color: var(--text); }
-    .teacher-hw-meta { font-size: 12px; color: var(--text-2); }
-
-    .submission-card { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border: 2px solid var(--border); border-radius: 12px; background: var(--surface); gap: 12px; }
-    .submission-student { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 13px; }
-    .submission-status { font-size: 11px; padding: 2px 8px; border-radius: 99px; font-weight: 600; }
-    .submission-status.pending { background: rgba(243, 156, 18, 0.1); color: var(--amber); }
-    .submission-status.submitted { background: rgba(243, 156, 18, 0.1); color: var(--amber); }
-    .submission-status.reviewed { background: rgba(46, 204, 113, 0.1); color: var(--green); }
-    .submission-date { font-size: 12px; color: var(--text-2); }
-    .review-btn { background: var(--duo-green); border: none; color: white; padding: 6px 12px; border-radius: 8px; font-size: 12px; cursor: pointer; font-weight: 600; transition: background 0.2s; }
-    .review-btn:hover { background: var(--duo-green-dark); }
-
-    /* ── Activity ── */
-    .activity-list { padding: 0 20px; }
-    .activity-item { display: flex; gap: 12px; padding: 12px 0; border-bottom: 2px solid var(--border); align-items: flex-start; }
-    .activity-item:last-child { border-bottom: none; }
-    .act-ico { width: 30px; height: 30px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; margin-top: 1px; }
-    .act-text { font-size: 13px; line-height: 1.4; }
-    .act-time { font-size: 11px; color: var(--text-2); margin-top: 2px; }
-
-    /* ── Chart ── */
-    .chart-wrap { padding: 16px 20px; }
-    .legend { display: flex; gap: 16px; margin-bottom: 12px; }
-    .legend-item { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--text-2); }
-    .legend-dot { width: 10px; height: 10px; border-radius: 2px; }
-
-    /* ── Link btn ── */
-    .link-btn { background: none; border: none; font-size: 12px; color: var(--purple); cursor: pointer; }
-
-    @media (max-width: 1100px) {
-      .two-col { grid-template-columns: 1fr; }
-      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 720px) {
-      .sidebar {
-        display: none;
-        position: fixed;
-        left: 0;
-        top: 0;
-        bottom: 0;
-        z-index: 1000;
-        width: 250px;
-        box-shadow: 4px 0 24px rgba(0,0,0,0.15);
-      }
-      .sidebar.active {
-        display: flex !important;
-      }
-      .sidebar-overlay {
-        display: none;
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background: rgba(0,0,0,0.4);
-        z-index: 999;
-      }
-      .sidebar-overlay.active {
-        display: block !important;
-      }
-      #sidebarToggleBtn {
-        display: flex !important;
-        align-items: center;
-        justify-content: center;
-      }
-      .metrics-grid { grid-template-columns: 1fr 1fr; }
-      .content { padding: 16px; }
-      /* Responsive tables */
-      .card { overflow-x: auto; }
-      table { min-width: 600px; }
-    }
-
-    /* Request Card Styles */
-    .request-card { background: var(--surface); border: 2px solid var(--border); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
-    .request-student { display: flex; align-items: center; gap: 12px; }
-    .avatar-xs { width: 36px; height: 36px; border-radius: 50%; background: var(--purple-light); color: var(--purple); font-weight: 700; display: flex; align-items: center; justify-content: center; text-transform: uppercase; font-size: 14px; }
-    .request-name { font-weight: 700; font-size: 14px; color: var(--text); }
-    .request-course { font-size: 12px; color: var(--text-2); }
-    .request-meta { font-size: 12px; color: var(--text-2); display: flex; flex-direction: column; gap: 4px; border-top: 1px solid var(--border); padding-top: 8px; }
-    .request-actions { display: flex; gap: 8px; justify-content: flex-end; border-top: 1px solid var(--border); padding-top: 8px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maktabim — Ustozxona</title>
+<link rel="stylesheet" href="/assets/css/u.css">
 </head>
 <body>
-<div id="toast-container"></div>
-<div class="crm">
-
-  <!-- Sidebar -->
-  <aside class="sidebar">
-    <div class="logo">
-      <div class="logo-mark"><i class="ti ti-school"></i></div>
-      <span class="logo-text">MUTP Ustoz</span>
-    </div>
-    <span class="nav-section">Asosiy</span>
-    <a class="nav-item active" href="/dashboard-teacher.html"><i class="ti ti-layout-dashboard"></i>Boshqaruv</a>
-    <a class="nav-item" href="/create-course.html"><i class="ti ti-video"></i>Kurslarim</a>
-    <a class="nav-item" href="#students-section"><i class="ti ti-users"></i>O'quvchilar</a>
-    <a class="nav-item" href="#requests-section"><i class="ti ti-download"></i>Yozilish so'rovlari <span class="sidebar-badge" id="requestsBadge" style="display:none; background: var(--rose); color: white; padding: 2px 6px; border-radius: 99px; font-size: 10px; margin-left: auto;"></span></a>
-    <a class="nav-item" href="#homeworks-section"><i class="ti ti-clipboard-list"></i>Vazifalar <span class="sidebar-badge" id="pendingHwBadge" style="display:none; background: var(--rose); color: white; padding: 2px 6px; border-radius: 99px; font-size: 10px; margin-left: auto;"></span></a>
-    <a class="nav-item" href="/chat.html"><i class="ti ti-message"></i>Chat</a>
-    <a class="nav-item" href="#chart-section"><i class="ti ti-chart-bar"></i>Tahlil</a>
-    <span class="nav-section">Sahifalar</span>
-    <a class="nav-item" href="/index.html"><i class="ti ti-home"></i>Bosh sahifa</a>
-    <a class="nav-item" href="/courses.html"><i class="ti ti-books"></i>Kurslar</a>
-    <a class="nav-item" href="/profile.html"><i class="ti ti-user"></i>Profil</a>
-    <div class="sidebar-bottom">
-      <div class="teacher-card">
-        <div class="av-sm" data-user-avatar>?</div>
-        <div>
-          <div class="teacher-name" data-user-name>Yuklanmoqda...</div>
-          <div class="teacher-role">O'qituvchi</div>
-        </div>
-      </div>
-      <button onclick="Auth.logout()" style="margin-top:10px;background:none;border:1px solid var(--border);border-radius:8px;padding:6px 12px;font-size:12px;cursor:pointer;width:100%;color:var(--text-2)">Chiqish</button>
-    </div>
-  </aside>
-
-  <!-- Sidebar overlay for clicking outside mobile sidebar -->
-  <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
-
-  <!-- Main -->
-  <div class="main">
-    <div class="topbar" style="gap:10px;">
-      <div style="display:flex; align-items:center; gap:10px;">
-        <button onclick="toggleSidebar()" class="btn-icon" style="display:none; width:36px; height:36px;" id="sidebarToggleBtn"><i class="ti ti-menu-2"></i></button>
-        <div class="dashboard-header">
-          <div class="page-title">Boshqaruv paneli</div>
-          <p class="page-sub">Yuklanmoqda...</p>
-        </div>
-      </div>
-      <div class="topbar-right">
-        <div class="btn-icon"><i class="ti ti-search"></i></div>
-        <div class="notif-wrapper" style="position: relative;">
-          <div class="btn-icon" id="notifBell" style="cursor: pointer; position: relative;">
-            <i class="ti ti-bell"></i>
-            <span class="notif-badge" id="notifBadge" style="display:none; position: absolute; top: 0; right: 0; background: var(--rose); color: white; border-radius: 50%; font-size: 10px; width: 16px; height: 16px; display: flex; align-items: center; justify-content: center; font-weight: bold;">0</span>
-          </div>
-          <div class="notif-dropdown" id="notifDropdown" style="display: none; position: absolute; top: 45px; right: 0; background: var(--white); border: 1px solid var(--border); border-radius: 12px; width: 320px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); z-index: 100; max-height: 400px; overflow-y: auto;">
-            <div style="padding: 12px 16px; font-weight: 700; border-bottom: 1px solid var(--border); font-size: 14px; display: flex; justify-content: space-between; align-items: center;">
-              <span>Bildirishnomalar</span>
-              <span style="font-size: 12px; font-weight: normal; color: var(--duo-green); cursor: pointer;" onclick="API.post('/notifications/read-all/').then(() => { loadUnreadCount(); loadNotifications(); })">Barchasini o'qish</span>
-            </div>
-            <div id="notifList">
-              <div class="notif-empty" style="padding: 24px; text-align: center; color: var(--muted); font-size: 13px;">Bildirishnomalar yo'q</div>
-            </div>
-          </div>
-        </div>
-        <a href="/create-course.html" class="btn-add" style="text-decoration:none"><i class="ti ti-plus"></i>Yangi kurs</a>
-      </div>
-    </div>
-
-    <div class="content">
-
-      <!-- Metrics (stats-row for JS compatibility) -->
-      <div class="metrics-grid stats-row">
-        <div class="metric stat-info">
-          <div class="metric-header">
-            <div class="metric-icon" style="background:var(--purple-light);color:var(--purple)"><i class="ti ti-users"></i></div>
-          </div>
-          <h3 class="metric-val">—</h3>
-          <div class="metric-label">Jami o'quvchilar</div>
-        </div>
-        <div class="metric stat-info">
-          <div class="metric-header">
-            <div class="metric-icon" style="background:var(--green-light);color:var(--green)"><i class="ti ti-video"></i></div>
-          </div>
-          <h3 class="metric-val">—</h3>
-          <div class="metric-label">Faol kurslar</div>
-        </div>
-        <div class="metric stat-info">
-          <div class="metric-header">
-            <div class="metric-icon" style="background:var(--amber-light);color:var(--amber)"><i class="ti ti-star"></i></div>
-          </div>
-          <h3 class="metric-val">—</h3>
-          <div class="metric-label">O'rtacha reyting</div>
-        </div>
-        <div class="metric stat-info">
-          <div class="metric-header">
-            <div class="metric-icon" style="background:var(--teal-light);color:var(--teal)"><i class="ti ti-cash"></i></div>
-          </div>
-          <h3 class="metric-val" style="font-size:18px">—</h3>
-          <div class="metric-label">Bu oy daromad (so'm)</div>
-        </div>
-      </div>
-
-      <!-- Two column -->
-      <div class="two-col">
-        <div class="left-col">
-
-          <!-- Courses table -->
-          <div class="card">
-            <div class="card-head">
-              <span class="card-head-title">Kurslarim</span>
-              <a href="/create-course.html" style="font-size:12px;color:var(--purple);text-decoration:none">+ Yangi kurs</a>
-            </div>
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>Kurs</th>
-                  <th>O'quvchi</th>
-                  <th>Reyting</th>
-                  <th>Daromad</th>
-                  <th>Holat</th>
-                  <th></th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td colspan="6" style="text-align:center;color:var(--text-2);padding:32px">Yuklanmoqda...</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <!-- Chart -->
-
-          <!-- Chart -->
-          <div class="card" id="chart-section">
-            <div class="card-head">
-              <span class="card-head-title">Daromad dinamikasi</span>
-            </div>
-            <div class="chart-wrap">
-              <div class="legend">
-                <span class="legend-item"><span class="legend-dot" style="background:#534AB7"></span>Daromad (100K so'm)</span>
-                <span class="legend-item"><span class="legend-dot" style="background:#1D9E75;border:1px dashed #1D9E75;background:transparent"></span>O'quvchilar (×100)</span>
-              </div>
-              <div style="position:relative;width:100%;height:200px">
-                <canvas id="revenueChart" role="img" aria-label="Yanvar-iyun daromad va o'quvchilar o'sishi grafigi">Daromad: Yan 800K, Fev 950K, Mar 1.1M, Apr 1.0M, May 1.15M, Iyun 1.24M.</canvas>
-              </div>
-          </div>
-
-          <!-- Yozilish so'rovlari -->
-          <div class="card" id="requests-section" style="margin-top: 24px;">
-            <div class="card-head" style="display: flex; justify-content: space-between; align-items: center;">
-              <span class="card-head-title">📥 Yozilish so'rovlari</span>
-              <div style="display: flex; gap: 8px;">
-                <select id="requestCourseFilter" style="border:1px solid var(--border); border-radius:8px; padding:4px 8px; font-size:12px; outline:none;">
-                  <option value="">Barcha kurslar</option>
-                </select>
-                <select id="requestStatusFilter" style="border:1px solid var(--border); border-radius:8px; padding:4px 8px; font-size:12px; outline:none;">
-                  <option value="pending">Kutilmoqda</option>
-                  <option value="approved">Tasdiqlangan</option>
-                  <option value="rejected">Rad etilgan</option>
-                </select>
-              </div>
-            </div>
-            
-            <div id="requestsList" style="display: flex; flex-direction: column; gap: 12px; padding: 16px 20px;">
-              <p style="color:var(--text-2);font-size:13px; margin:0;">Yuklanmoqda...</p>
-            </div>
-          </div>
-
-          <!-- Homeworks section -->
-          <div class="card" id="homeworks-section" style="margin-top: 24px;">
-            <div class="card-head" style="display: flex; justify-content: space-between; align-items: center;">
-              <span class="card-head-title">📋 Uyga Vazifalar</span>
-              <div style="display: flex; gap: 8px;">
-                <select id="hwCourseFilter" style="border:1px solid var(--border); border-radius:8px; padding:4px 8px; font-size:12px; outline:none;">
-                  <option value="">Barcha kurslar</option>
-                </select>
-                <select id="hwStatusFilter" style="border:1px solid var(--border); border-radius:8px; padding:4px 8px; font-size:12px; outline:none;">
-                  <option value="">Barcha holatlar</option>
-                  <option value="pending">Tekshirilmagan</option>
-                  <option value="reviewed">Tekshirilgan</option>
-                </select>
-              </div>
-            </div>
-            
-            <!-- Homework list container -->
-            <div id="teacherHwList" style="display: flex; flex-direction: column; gap: 12px; padding: 16px 0;">
-              <p style="text-align: center; color: var(--muted); font-size: 13px;">Yuklanmoqda...</p>
-            </div>
-
-            <!-- Submissions list container (hidden by default) -->
-            <div id="hwSubmissionsContainer" style="display: none; border-top: 1px solid var(--border); padding: 20px; margin-top: 20px; background: var(--bg);">
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
-                <h4 id="submissionsTitle" style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15px; font-weight: 700; color: var(--text);">Topshiriqlar</h4>
-                <button class="action-link" onclick="document.getElementById('hwSubmissionsContainer').style.display='none'">Yopish</button>
-              </div>
-              <div class="submissions-list" id="submissionsList" style="display: flex; flex-direction: column; gap: 10px;">
-                <!-- Submissions will load here -->
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="right-col">
-
-          <!-- Analytics Card -->
-          <div class="card" style="margin-bottom: 20px;">
-            <div class="card-head">
-              <span class="card-head-title">📊 Kurs Analitikasi</span>
-            </div>
-            <div style="display: flex; flex-direction: column; gap: 14px;">
-              <div style="display: flex; justify-content: space-between; align-items: center;">
-                <span style="font-size: 13px; color: var(--text-2);">Kurs bitirish ko'rsatkichi:</span>
-                <span id="overallCompletionRate" style="font-weight: 700; color: var(--green);">0%</span>
-              </div>
-              <div style="display: flex; justify-content: space-between; align-items: center;">
-                <span style="font-size: 13px; color: var(--text-2);">O'quvchilar chiqib ketishi (Drop-off):</span>
-                <span id="overallDropoffRate" style="font-weight: 700; color: var(--red);">0%</span>
-              </div>
-              <hr style="border: none; border-top: 1px solid var(--border);">
-              <div id="courseAnalyticsList" style="display: flex; flex-direction: column; gap: 10px;">
-                <p style="color:var(--text-2);font-size:12px">Yuklanmoqda...</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Students -->
-          <div class="card" id="students-section">
-            <div class="card-head">
-              <span class="card-head-title">So'nggi o'quvchilar</span>
-            </div>
-            <div class="student-list">
-              <p style="padding:20px;color:var(--text-2);font-size:13px">Yuklanmoqda...</p>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </div>
+<main>
+<section class="sec wrap">
+  <div class="sec-head">
+    <h1 id="title">Bosh sahifa</h1>
+    <div class="btns"><a class="btn alt" id="view" target="_blank">Maktabni ko'rish</a><button class="btn" id="share">Havolani nusxalash</button></div>
   </div>
-</div>
+  <p class="note" id="unverified" hidden style="margin-bottom:20px">Hisobingiz tekshiruvda. Admin tasdiqlagach kurs joylashingiz va chek qabul qilishingiz mumkin. Hozircha maktab sozlamalarini to'ldiring.</p>
+  <p class="note" id="nocard" hidden style="margin-bottom:20px">Pullik kurs sotish uchun <a href="#school">Maktabim</a> bo'limida karta raqamini kiriting.</p>
 
-<!-- Review Modal -->
-<div class="modal" id="reviewModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; align-items: center; justify-content: center;">
-  <div class="modal-content" style="max-width:640px; background: var(--white); border-radius: 20px; width: 90%; padding: 24px; display: flex; flex-direction: column; gap: 20px; border: 2px solid var(--border);">
-    <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--border); padding-bottom: 16px;">
-      <h3 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; font-weight: 700; margin: 0;">Vazifani tekshirish</h3>
-      <button class="modal-close" onclick="closeReview()" style="background: none; border: none; font-size: 24px; cursor: pointer; color: var(--text-2); outline: none;">&times;</button>
-    </div>
-    <div class="modal-body" style="display: flex; flex-direction: column; gap: 16px;">
-      <div class="student-answer-section" style="border: 2px solid var(--border); border-radius: 12px; padding: 16px; background: var(--bg);">
-        <h4 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 700; margin-bottom: 8px;">O'quvchi javobi:</h4>
-        <p id="reviewAnswerText" style="font-size: 14px; color: var(--text); line-height: 1.5; white-space: pre-wrap; margin-bottom: 12px;"></p>
-        <a id="reviewAnswerFile" href="" target="_blank" style="display:none; font-size: 13px; font-weight: 600; color: var(--duo-green); text-decoration: none;"><i class="ti ti-paperclip"></i> Yuklangan faylni ko'rish</a>
-      </div>
-      <div class="review-form" style="display: flex; flex-direction: column; gap: 12px;">
-        <div style="display: flex; flex-direction: column; gap: 6px;">
-          <label style="font-size: 13px; font-weight: 600;">Izoh:</label>
-          <textarea id="reviewFeedback" rows="4" placeholder="O'quvchiga izoh yozing..." style="width: 100%; border: 2px solid var(--border); border-radius: 8px; padding: 10px; font-size: 13px; outline: none;"></textarea>
-        </div>
-        <div style="display: flex; flex-direction: column; gap: 6px;">
-          <label style="font-size: 13px; font-weight: 600;">Ball (0–100):</label>
-          <input type="number" id="reviewScore" min="0" max="100" placeholder="85" style="border: 2px solid var(--border); border-radius: 8px; padding: 10px; font-size: 13px; outline: none; width: 120px;">
-        </div>
-      </div>
-    </div>
-    <div class="modal-footer" style="display: flex; justify-content: flex-end; gap: 12px; border-top: 2px solid var(--border); padding-top: 16px;">
-      <button class="btn-secondary" onclick="closeReview()" style="padding: 10px 20px; font-size: 13px; border-radius: 10px; cursor: pointer; border: 2px solid var(--border); background: var(--surface)">Bekor qilish</button>
-      <button class="btn-primary" onclick="submitReview()" style="background: var(--duo-green); border: none; color: white; padding: 10px 20px; font-size: 13px; border-radius: 10px; font-weight: 600; cursor: pointer; box-shadow: 0 3px 0 var(--duo-green-dark)">Izoh va ball yuborish ✓</button>
-    </div>
+  <div data-view="home sales">
+    <div class="stats" id="stats"></div>
+    <h2 id="ordersTitle" style="margin-bottom:12px"></h2>
+    <div class="list" id="orderList"></div>
+    <div id="requests" hidden><h2 style="margin:32px 0 12px">Havola orqali so'rovlar</h2><div class="list" id="requestList"></div></div>
   </div>
-</div>
-
-<script src="/assets/js/toast.js"></script>
+  <div data-view="courses">
+    <div class="btns" style="margin-bottom:16px"><a class="btn" href="/builder.html">Yangi kurs</a></div>
+    <div class="list" id="courseList"></div>
+  </div>
+  <div data-view="homework">
+    <div class="list" id="reviewList" style="margin-bottom:24px"></div>
+    <div class="list" id="homeworkList"></div>
+    <div class="list" id="submissionList" style="margin-top:24px"></div>
+  </div>
+  <div data-view="students"><div class="wide"><table><thead><tr><th>O'quvchi</th><th>Telefon</th><th>Kurs</th><th>Jarayon</th></tr></thead><tbody id="studentRows"></tbody></table></div></div>
+  <form id="settings" class="card form" data-view="school" style="max-width:640px">
+    <label>Maktab nomi <input name="name" maxlength="60" placeholder="Masalan: Dilnoza English"></label>
+    <label>Maktab manzili <input name="handle" required maxlength="30"><span class="hint">Havola: <span id="preview"></span></span></label>
+    <div class="two">
+      <label>Logotip <input type="file" name="logo" accept="image/png,image/jpeg,image/webp"><span class="hint">Kvadrat rasm, 3 MB gacha</span></label>
+      <label>Muqova <input type="file" name="cover" accept="image/png,image/jpeg,image/webp"><span class="hint">Keng rasm, 3 MB gacha</span></label>
+    </div>
+    <label>Maktab rangi <input type="color" name="color" style="height:44px;padding:4px;max-width:120px"></label>
+    <label>Qisqa ta'rif <input name="headline" maxlength="120" placeholder="Masalan: IELTS 7+ ga tayyorlayman"></label>
+    <label>Maktab haqida <textarea name="about" maxlength="2000"></textarea></label>
+    <label>Telegram username <input name="telegram" maxlength="40"></label>
+    <div class="two">
+      <label>Karta raqami <input name="card_number" inputmode="numeric" maxlength="19"><span class="hint">Faqat sotib olayotgan o'quvchiga ko'rinadi</span></label>
+      <label>Karta egasi <input name="card_holder" maxlength="60"></label>
+    </div>
+    <button class="btn">Saqlash</button>
+  </form>
+</section>
+<dialog id="receipt"><div id="receiptBody"></div><form method="dialog" style="margin-top:14px"><button class="btn alt block">Yopish</button></form></dialog>
+<dialog id="tariffs">
+  <form id="tariffForm" class="form">
+    <h3>Tariflar</h3>
+    <p class="mute">4 tagacha. Bo'sh qoldirsangiz, kurs o'z narxida sotiladi.</p>
+    <div id="tariffRows" class="form"></div>
+    <div class="btns"><button type="button" class="btn alt" id="addTariff">Tarif qo'shish</button><button class="btn">Saqlash</button>
+      <button type="button" class="btn alt" id="closeTariffs">Yopish</button></div>
+  </form>
+</dialog>
+</main>
 <script src="/assets/js/config.js"></script>
 <script src="/assets/js/api.js"></script>
-<script src="/assets/js/app.js"></script>
-<script src="/assets/js/auth.js"></script>
-<script src="/assets/js/animations.js"></script>
-<script src="/assets/js/dashboard-teacher.js"></script>
+<script src="/assets/js/u.js"></script>
 <script>
-  function toggleSidebar() {
-    const sidebar = document.querySelector('.sidebar');
-    const overlay = document.querySelector('.sidebar-overlay');
-    sidebar.classList.toggle('active');
-    overlay.classList.toggle('active');
-  }
+const labels = { pending: 'Kutmoqda', approved: 'Tasdiqlandi', rejected: 'Rad etildi', draft: 'Qoralama', published: 'Sotuvda', review: 'Tekshiruvda', archived: 'Arxivda' };
+let shop;
+const link = () => `${location.origin}/u/${shop.handle}/`;
 
-  // Hook sidebar clicks to close sidebar on mobile
-  document.querySelectorAll('.sidebar .nav-item').forEach(item => {
-    item.addEventListener('click', () => {
-      const sidebar = document.querySelector('.sidebar');
-      const overlay = document.querySelector('.sidebar-overlay');
-      if (sidebar.classList.contains('active')) {
-        sidebar.classList.remove('active');
-        overlay.classList.remove('active');
-      }
-    });
-  });
+const titles = { home: 'Bosh sahifa', sales: 'Sotuv', courses: 'Mahsulotlar', homework: 'Amaliyot', students: "O'quvchilar", school: 'Maktabim' };
+let orders = [];
+function route() {
+  const view = titles[location.hash.slice(1)] ? location.hash.slice(1) : 'home';
+  U.$('title').textContent = titles[view];
+  document.querySelectorAll('[data-view]').forEach((el) => { el.hidden = !el.dataset.view.split(' ').includes(view); });
+  drawOrders();
+}
+window.addEventListener('hashchange', route);
+
+function showShop(data) {
+  shop = { ...shop, ...data };
+  const form = U.$('settings');
+  for (const [key, value] of Object.entries(data)) if (form.elements[key] && form.elements[key].type !== 'file') form.elements[key].value = value ?? '';
+  U.$('view').href = `/u/${shop.handle}/`;
+  U.$('preview').textContent = link();
+  U.$('unverified').hidden = shop.is_verified;
+  U.$('nocard').hidden = !!shop.card_number;
+}
+
+async function loadOrders() {
+  const { data } = await API.get('/shop/orders/incoming/');
+  const s = data.stats;
+  U.$('stats').innerHTML = [['Kutayotgan cheklar', s.pending], ['Shu oy', Number(s.month) ? U.money(s.month) : '0'],
+    ['Jami tushum', Number(s.total) ? U.money(s.total) : '0'], ['Sotuvlar', s.sales]]
+    .map(([name, value]) => `<div class="card stat"><span class="mute">${name}</span><b>${value}</b></div>`).join('');
+  orders = data.orders;
+  drawOrders();
+}
+
+function drawOrders() {
+  const home = !['#sales'].includes(location.hash);
+  const list = home ? orders.filter((o) => o.status === 'pending') : orders;
+  U.$('ordersTitle').textContent = home ? 'Tasdiqlash kutilmoqda' : 'Barcha to\'lovlar';
+  U.$('orderList').innerHTML = list.map((o) => `
+    <div class="item"><div class="grow"><b>${U.esc(o.student_name)}</b> <span class="mute">${U.esc(o.student_phone)}</span>
+      <div class="mute">${U.esc(o.course_title)}${o.tariff_name ? ' · ' + U.esc(o.tariff_name) : ''} · ${U.date(o.created_at)}</div></div>
+      <span class="price">${U.money(o.amount)}</span><span class="tag ${o.status}">${labels[o.status]}</span>
+      <div class="btns"><button class="btn alt sm" data-act="receipt" data-id="${o.id}">Chek</button>
+      ${o.status === 'pending' ? `<button class="btn ok sm" data-act="approve" data-id="${o.id}">Tasdiqlash</button>
+        <button class="btn alt sm" data-act="reject" data-id="${o.id}">Rad etish</button>` : ''}</div></div>`).join('')
+    || `<div class="empty">${home ? 'Tasdiqlash kutayotgan chek yo\'q.' : 'Hali to\'lov yo\'q. Maktab havolasini Telegram kanalingizga joylang.'}</div>`;
+}
+
+let receiptUrl;
+async function showReceipt(id) {
+  // Chek himoyalangan: token bilan yuklab olinadi
+  const res = await fetch(`${API.baseUrl}/shop/orders/${id}/receipt/`, { headers: { Authorization: `Bearer ${API.getAccessToken()}` } });
+  if (!res.ok) throw new Error('Chek faylini ochib bo\'lmadi');
+  const blob = await res.blob();
+  if (receiptUrl) URL.revokeObjectURL(receiptUrl);
+  receiptUrl = URL.createObjectURL(blob);
+  U.$('receiptBody').innerHTML = blob.type === 'application/pdf'
+    ? `<a class="btn block" href="${receiptUrl}" download="chek.pdf">PDF chekni yuklab olish</a>`
+    : `<img src="${receiptUrl}" alt="To'lov cheki">`;
+  U.$('receipt').showModal();
+}
+
+U.$('orderList').onclick = async (event) => {
+  const button = event.target.closest('[data-act]');
+  if (!button) return;
+  const { act, id } = button.dataset;
+  button.disabled = true;
+  try {
+    if (act === 'receipt') return await showReceipt(id);
+    let body = {};
+    if (act === 'reject') {
+      const reason = prompt('Rad etish sababi (o\'quvchiga ko\'rinadi):');
+      if (reason === null) return;
+      body = { reason };
+    } else if (!confirm('Pul kartangizga tushganini tekshirdingizmi? Tasdiqlasangiz kurs ochiladi.')) return;
+    const result = await API.post(`/shop/orders/${id}/${act}/`, body);
+    U.toast(result.message);
+    await loadOrders();
+  } catch (e) { U.toast(e.message, true); }
+  finally { button.disabled = false; }
+};
+
+async function loadCourses() {
+  const { data } = await API.get('/courses/teacher/courses/');
+  U.$('courseList').innerHTML = data.map((c) => `
+    <div class="item"><div class="grow"><a href="/course-detail.html?slug=${encodeURIComponent(c.slug)}">${U.esc(c.title)}</a>
+      <div class="mute">${c.lessons_count} dars · ${c.students_count} o'quvchi</div></div>
+      <span class="price">${U.money(c.effective_price)}</span><span class="tag ${c.status}">${labels[c.status] || ''}</span>
+      <button class="btn alt sm" data-tariffs="${U.esc(c.slug)}">Tariflar</button>
+      <a class="btn alt sm" href="/builder.html?slug=${encodeURIComponent(c.slug)}">Tahrirlash</a></div>`).join('')
+    || '<div class="empty">Birinchi kursingizni yarating.</div>';
+}
+
+async function loadRequests() {
+  const { data } = await API.get('/teacher/enrollment-requests/?status=pending');
+  U.$('requests').hidden = !data.length;
+  U.$('requestList').innerHTML = data.map((r) => `
+    <div class="item"><div class="grow"><b>${U.esc(r.student_name)}</b><div class="mute">${U.esc(r.course_title)}${r.message ? ' · ' + U.esc(r.message) : ''}</div></div>
+      <button class="btn sm" data-id="${r.id}" data-act="approve">Qabul qilish</button>
+      <button class="btn alt sm" data-id="${r.id}" data-act="reject">Rad etish</button></div>`).join('');
+}
+U.$('requestList').onclick = async (event) => {
+  const button = event.target.closest('[data-act]');
+  if (!button) return;
+  button.disabled = true;
+  try {
+    const result = await API.post(`/teacher/enrollment-requests/${button.dataset.id}/${button.dataset.act}/`, {});
+    U.toast(result.message);
+    await loadRequests();
+  } catch (e) { U.toast(e.message, true); button.disabled = false; }
+};
+
+async function loadHomework() {
+  const { data } = await API.get('/teacher/homeworks/');
+  U.$('homeworkList').innerHTML = data.map((h) => `
+    <div class="item"><div class="grow"><b>${U.esc(h.title)}</b><div class="mute">${U.esc(h.course_title)}</div></div>
+      <span class="tag ${h.submission_count ? 'pending' : ''}">${h.submission_count} ta tekshirilmagan</span>
+      <button class="btn alt sm" data-hw="${h.id}">Javoblar</button></div>`).join('')
+    || '<div class="empty">Vazifalar kurs tahrirlash sahifasida qo\'shiladi.</div>';
+}
+async function loadReviews() {
+  const { data } = await API.get('/courses/studio/reviews/');
+  U.$('reviewList').innerHTML = data.length ? `<h2>Tekshirilmagan javoblar (${data.length})</h2>` + data.map((r) => `
+    <form class="card form" data-review="${r.id}">
+      <div><b>${U.esc(r.student)}</b><div class="mute">${U.esc(r.course)} · ${U.esc(r.lesson)}</div></div>
+      ${r.answers.map((a) => `<fieldset class="form"><b>${U.esc(a.question)}</b><p style="white-space:pre-line">${U.esc(a.answer)}</p>
+        <label class="check"><input type="radio" name="${a.id}" value="1" required> Qabul qilindi</label>
+        <label class="check"><input type="radio" name="${a.id}" value="0"> Qabul qilinmadi</label></fieldset>`).join('')}
+      <label>Izoh <input name="comment" maxlength="1000"></label>
+      <button class="btn sm">Baholash</button>
+    </form>`).join('') : '';
+}
+U.$('reviewList').onsubmit = async (event) => {
+  event.preventDefault();
+  const { comment, ...rows } = Object.fromEntries(new FormData(event.target));
+  const marks = Object.fromEntries(Object.entries(rows).map(([id, value]) => [id, value === '1']));
+  try {
+    const result = await API.post(`/courses/studio/reviews/${event.target.dataset.review}/`, { marks, comment });
+    U.toast(result.message);
+    await loadReviews();
+  } catch (e) { U.toast(e.message, true); }
+};
+
+let openHomework;
+async function loadSubmissions(id) {
+  openHomework = id;
+  const { data } = await API.get(`/teacher/homeworks/${id}/submissions/`);
+  U.$('submissionList').innerHTML = data.map((s) => `
+    <form class="card form" data-sub="${s.id}">
+      <div><b>${U.esc(s.student_name)}</b> ${s.quiz_score !== null ? `<span class="tag">Test: ${Math.round(s.quiz_score)}%</span>` : ''}</div>
+      ${s.text_answer ? `<p style="white-space:pre-line">${U.esc(s.text_answer)}</p>` : ''}
+      ${s.file_answer ? `<a href="${U.esc(s.file_answer)}" target="_blank" rel="noopener">Biriktirilgan fayl</a>` : ''}
+      <div class="two"><label>Baho (0–100) <input type="number" name="score" min="0" max="100" value="${s.teacher_score ?? ''}"></label>
+        <label>Izoh <input name="feedback" value="${U.esc(s.feedback)}"></label></div>
+      <button class="btn sm">${s.status === 'reviewed' ? 'Bahoni yangilash' : 'Baholash'}</button>
+    </form>`).join('') || '<p class="mute">Hali javob yo\'q.</p>';
+}
+U.$('homeworkList').onclick = (event) => {
+  const id = event.target.closest('[data-hw]')?.dataset.hw;
+  if (id) loadSubmissions(id).catch((e) => U.toast(e.message, true));
+};
+U.$('submissionList').onsubmit = async (event) => {
+  event.preventDefault();
+  const body = Object.fromEntries(new FormData(event.target));
+  if (body.score === '') delete body.score;
+  try {
+    const result = await API.post(`/teacher/homeworks/submissions/${event.target.dataset.sub}/review/`, body);
+    U.toast(result.message);
+    await Promise.all([loadSubmissions(openHomework), loadHomework()]);
+  } catch (e) { U.toast(e.message, true); }
+};
+
+let tariffSlug;
+function tariffRow(t = {}) {
+  if (U.$('tariffRows').children.length >= 4) return;
+  U.$('tariffRows').insertAdjacentHTML('beforeend', `<fieldset class="form">
+    <div class="two"><label>Nomi <input data-f="name" required maxlength="40" value="${U.esc(t.name)}"></label>
+      <label>Narxi (so'm) <input data-f="price" type="number" required min="1000" value="${t.price ? Math.round(t.price) : ''}"></label></div>
+    <div class="two"><label>Chegirmadan oldingi narx <input data-f="old_price" type="number" min="0" value="${t.old_price ? Math.round(t.old_price) : ''}"></label>
+      <label>Nima kiradi <input data-f="description" maxlength="300" value="${U.esc(t.description)}"></label></div>
+    <button type="button" class="btn alt sm" data-remove>Olib tashlash</button></fieldset>`);
+}
+U.$('courseList').onclick = async (event) => {
+  const slug = event.target.closest('[data-tariffs]')?.dataset.tariffs;
+  if (!slug) return;
+  try {
+    const { data } = await API.get(`/shop/courses/${encodeURIComponent(slug)}/offer/`);
+    tariffSlug = slug;
+    U.$('tariffRows').innerHTML = '';
+    data.tariffs.forEach(tariffRow);
+    U.$('tariffs').showModal();
+  } catch (e) { U.toast(e.message, true); }
+};
+U.$('addTariff').onclick = () => tariffRow();
+U.$('closeTariffs').onclick = () => U.$('tariffs').close();
+U.$('tariffRows').onclick = (e) => e.target.closest('[data-remove]')?.closest('fieldset').remove();
+U.onSubmit(U.$('tariffForm'), async () => {
+  const tariffs = [...U.$('tariffRows').children].map((row) => Object.fromEntries(
+    [...row.querySelectorAll('[data-f]')].map((i) => [i.dataset.f, i.value || (i.dataset.f === 'old_price' ? null : '')])));
+  const result = await API.request(`/shop/courses/${encodeURIComponent(tariffSlug)}/offer/`, { method: 'PUT', body: JSON.stringify({ tariffs }) });
+  U.$('tariffs').close();
+  U.toast(result.message);
+  await loadCourses();
+});
+
+async function loadStudents() {
+  const { data } = await API.get('/shop/students/');
+  U.$('studentRows').innerHTML = data.map((s) => `<tr><td>${U.esc(s.name)}</td><td>${U.esc(s.phone)}</td><td>${U.esc(s.course)}</td><td>${s.progress}%</td></tr>`).join('')
+    || '<tr><td colspan="4" class="mute">Hali o\'quvchi yo\'q.</td></tr>';
+}
+
+U.onSubmit(U.$('settings'), async (form, element) => {
+  for (const key of ['logo', 'cover']) if (!form.get(key)?.size) form.delete(key);
+  const result = await API.patch('/shop/me/', form);
+  showShop(result.data);
+  U.brand({ ...result.data, name: result.data.name || U.user()?.full_name || 'Maktabim' });
+  element.querySelectorAll('[type=file]').forEach((i) => { i.value = ''; });
+  U.toast(result.message);
+});
+U.$('share').onclick = () => shop && navigator.clipboard.writeText(link())
+  .then(() => U.toast('Havola nusxalandi')).catch(() => prompt('Do\'kon havolasi:', link()));
+
+(async () => {
+  if (!U.requireAuth('teacher')) return;
+  route();
+  try {
+    showShop((await API.get('/shop/me/')).data);
+    await Promise.all([loadOrders(), loadStudents()]);
+    if (shop.is_verified) await Promise.all([loadCourses(), loadRequests(), loadHomework(), loadReviews()]);
+    else U.$('courseList').innerHTML = '<div class="empty">Kurslar hisob tasdiqlangach ochiladi.</div>';
+  } catch (e) { U.toast(e.message, true); }
+})();
 </script>
 </body>
 </html>

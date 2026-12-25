@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurs konstruktori — Ustozxona</title>
+<link rel="stylesheet" href="/assets/css/u.css">
+<style>
+.builder { display: grid; gap: 20px; grid-template-columns: minmax(230px, 300px) minmax(0, 1fr); align-items: start; }
+.lesson-btn { display: block; width: 100%; text-align: left; padding: 9px 12px; border: 0; border-radius: 10px; background: none; cursor: pointer; font: inherit; color: var(--ink); }
+.lesson-btn[aria-current=true] { background: var(--primary-light); color: var(--accent); font-weight: 600; }
+.block-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.opt { display: flex; gap: 8px; align-items: center; }
+.opt input[type=radio], .opt input[type=checkbox] { width: 20px; height: 20px; flex: none; accent-color: var(--ok); }
+@media (max-width: 1100px) { .builder { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main>
+<section class="sec wrap">
+  <div class="sec-head">
+    <div><a href="/dashboard-teacher.html#courses">← Mahsulotlar</a><h1 id="title">Yangi kurs</h1></div>
+    <div class="btns" id="actions" hidden>
+      <span class="tag" id="status"></span>
+      <a class="btn alt" id="preview">Ko'rish</a>
+      <a class="btn alt" id="extra">Vazifa va taklif havolalari</a>
+      <button class="btn ok" id="publish">Nashr etish</button>
+    </div>
+  </div>
+
+  <form class="card form" id="info" style="max-width:720px;margin-bottom:20px">
+    <label>Kurs nomi <input name="title" required maxlength="200"></label>
+    <label>Tavsif <textarea name="description" required></textarea></label>
+    <div class="two">
+      <label>Yo'nalish <select name="category_id"><option value="">Tanlanmagan</option></select></label>
+      <label>Narxi (so'm) <input name="price" type="number" min="0" value="0"><span class="hint">0 bo'lsa bepul. Tariflar "Mahsulotlar"da qo'shiladi.</span></label>
+    </div>
+    <label>Muqova <input type="file" name="thumbnail" accept="image/png,image/jpeg,image/webp"></label>
+    <label class="check"><input type="checkbox" id="sequential"> Darslar ketma-ket ochilsin (oldingisi tugamaguncha keyingisi yopiq)</label>
+    <button class="btn">Saqlash</button>
+  </form>
+
+  <div class="builder" id="builder" hidden>
+    <aside class="card">
+      <h3 style="margin-bottom:12px">Tarkib</h3>
+      <div id="modules"></div>
+      <form id="addModule" class="form" style="margin-top:14px">
+        <input name="title" required maxlength="200" placeholder="Yangi modul nomi" aria-label="Yangi modul nomi">
+        <button class="btn alt">Modul qo'shish</button>
+      </form>
+    </aside>
+    <div id="editor"><div class="empty">Chapdan darsni tanlang yoki yangi dars qo'shing.</div></div>
+  </div>
+</section>
+</main>
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/u.js"></script>
+<script>
+const slug = U.param('slug');
+const blockNames = { heading: 'Sarlavha', text: 'Matn', video: 'Video', audio: 'Audio', image: 'Rasm', file: 'Fayl', button: 'Tugma' };
+const kindNames = { single: 'Bitta javob', multiple: "Bir nechta javob", short: 'Qisqa javob', order: 'Tartiblash', match: 'Moslashtirish', blank: "Bo'shliq", long: 'Batafsil javob' };
+const statusNames = { draft: 'Qoralama', published: 'Sotuvda', review: 'Tekshiruvda', archived: 'Arxivda' };
+const path = `/courses/teacher/courses/${encodeURIComponent(slug || '')}`;
+let course, lesson, dirty = false;
+
+const put = (url, body) => API.request(url, { method: 'PUT', body: JSON.stringify(body) });
+const fail = (e) => U.toast(e.message, true);
+const leave = () => !dirty || confirm('Saqlanmagan o\'zgarishlar yo\'qoladi. Davom etasizmi?');
+window.addEventListener('beforeunload', (e) => { if (dirty) e.preventDefault(); });
+
+async function loadCourse() {
+  course = (await API.get(`${path}/`)).data;
+  U.$('title').textContent = course.title;
+  const form = U.$('info').elements;
+  form.title.value = course.title;
+  form.description.value = course.description;
+  form.price.value = Math.round(course.price);
+  if (course.category_id) form.category_id.value = course.category_id;
+  U.$('sequential').checked = course.sequential;
+  U.$('status').textContent = statusNames[course.status] || '';
+  U.$('publish').hidden = course.status === 'published';
+  U.$('preview').href = `/course-detail.html?slug=${encodeURIComponent(slug)}`;
+  U.$('extra').href = `/create-course.html?slug=${encodeURIComponent(slug)}`;
+  U.$('actions').hidden = U.$('builder').hidden = false;
+  drawModules();
+}
+
+function drawModules() {
+  U.$('modules').innerHTML = course.modules.map((m) => `
+    <div style="margin-bottom:14px" data-module="${m.id}">
+      <div class="block-head"><b>${U.esc(m.title)}</b>
+        <span class="btns"><button class="btn alt sm" data-act="rename" aria-label="Modul nomini o'zgartirish">✎</button>
+        <button class="btn alt sm" data-act="drop" aria-label="Modulni o'chirish">✕</button></span></div>
+      ${m.lessons.map((l) => `<button class="lesson-btn" data-lesson="${l.id}" aria-current="${lesson?.id === l.id}">${U.esc(l.title)}</button>`).join('')}
+      <button class="btn alt sm" data-act="add">+ Dars</button>
+    </div>`).join('') || '<p class="mute">Avval modul qo\'shing.</p>';
+}
+
+U.$('modules').onclick = async (event) => {
+  const open = event.target.closest('[data-lesson]');
+  if (open) return leave() && openLesson(open.dataset.lesson).catch(fail);
+  const button = event.target.closest('[data-act]');
+  if (!button) return;
+  const module = course.modules.find((m) => m.id == button.closest('[data-module]').dataset.module);
+  try {
+    if (button.dataset.act === 'add') {
+      if (!leave()) return;
+      const { data } = await API.post(`/courses/teacher/modules/${module.id}/lessons/`, { title: `${module.lessons.length + 1}-dars`, lesson_type: 'text' });
+      await loadCourse();
+      await openLesson(data.id);
+    } else if (button.dataset.act === 'rename') {
+      const title = prompt('Modul nomi:', module.title);
+      if (!title) return;
+      await API.patch(`/courses/studio/modules/${module.id}/`, { title });
+      await loadCourse();
+    } else if (confirm(`"${module.title}" moduli va undagi barcha darslar o'chiriladi. Buni qaytarib bo'lmaydi.`)) {
+      await API.delete(`/courses/studio/modules/${module.id}/`);
+      if (module.lessons.some((l) => l.id === lesson?.id)) closeLesson();
+      await loadCourse();
+    }
+  } catch (e) { fail(e); }
+};
+
+function closeLesson() {
+  lesson = null; dirty = false;
+  U.$('editor').innerHTML = '<div class="empty">Chapdan darsni tanlang.</div>';
+}
+
+async function openLesson(id) {
+  lesson = (await API.get(`/courses/studio/lessons/${id}/`)).data;
+  lesson.id = Number(lesson.id);
+  // Eski darsdagi matn va video konstruktorga bloklar sifatida tushadi
+  dirty = false;
+  drawModules();
+  drawEditor();
+}
+
+function blockHtml(b, i) {
+  const body = b.type === 'heading' ? `<input data-f="text" value="${U.esc(b.text)}" placeholder="Sarlavha">`
+    : b.type === 'text' ? `<textarea data-f="text" placeholder="Matn">${U.esc(b.text)}</textarea><span class="hint">**qalin**, *qiya*, qator boshida "- " ro'yxat qiladi.</span>`
+    : `${b.type === 'file' || b.type === 'button' ? `<input data-f="text" value="${U.esc(b.text)}" placeholder="Tugmadagi yozuv">` : ''}
+       <input data-f="url" value="${U.esc(b.url)}" placeholder="${b.type === 'video' ? 'YouTube yoki video havolasi' : 'https://…'}">
+       ${b.type === 'video' || b.type === 'button' ? '' : `<input type="file" data-upload aria-label="${blockNames[b.type]} yuklash">`}`;
+  return `<fieldset class="form" data-block="${i}"><div class="block-head"><b>${blockNames[b.type]}</b>
+    <span class="btns"><button type="button" class="btn alt sm" data-move="-1" aria-label="Yuqoriga">↑</button>
+    <button type="button" class="btn alt sm" data-move="1" aria-label="Pastga">↓</button>
+    <button type="button" class="btn alt sm" data-remove="blocks" aria-label="O'chirish">✕</button></span></div>${body}</fieldset>`;
+}
+
+function questionHtml(q, i) {
+  const choice = q.kind === 'single' || q.kind === 'multiple';
+  const hint = { single: "To'g'ri javobni belgilang.", multiple: "Barcha to'g'ri javoblarni belgilang.",
+    short: "Qabul qilinadigan javoblar. Katta-kichik harf farqlanmaydi.", order: "Elementlarni to'g'ri tartibda yozing, o'quvchiga aralash chiqadi.",
+    match: "Har bir qatorga juftini yozing. O'quvchiga o'ng ustun aralash chiqadi.",
+    blank: "Matnda har bir bo'sh joyni ___ bilan belgilang va javoblarni shu tartibda yozing. Bir nechta to'g'ri javob: am|was",
+    long: "O'quvchi erkin javob yozadi, siz \"Amaliyot\" bo'limida tekshirasiz." }[q.kind];
+  return `<fieldset class="form" data-question="${i}">
+    <div class="block-head"><b>${i + 1}. ${kindNames[q.kind]}</b><button type="button" class="btn alt sm" data-remove="questions" aria-label="Savolni o'chirish">✕</button></div>
+    <input data-f="text" value="${U.esc(q.text)}" placeholder="Savol matni">
+    <span class="hint">${hint}</span>
+    ${q.options.map((o, j) => `<div class="opt" data-option="${j}">
+      ${choice ? `<input type="${q.kind === 'single' ? 'radio' : 'checkbox'}" name="q${i}" data-f="is_correct" ${o.is_correct ? 'checked' : ''} aria-label="To'g'ri javob">` : ''}
+      <input data-f="text" value="${U.esc(o.text)}" placeholder="${q.kind === 'order' ? j + 1 + '-element' : q.kind === 'blank' ? j + 1 + "-bo'shliq javobi" : q.kind === 'match' ? 'Chap tomon' : 'Variant'}">
+      ${q.kind === 'match' ? `<input data-f="pair" value="${U.esc(o.pair)}" placeholder="Jufti">` : ''}
+      <button type="button" class="btn alt sm" data-remove="options" aria-label="Variantni o'chirish">✕</button></div>`).join('')}
+    ${q.kind === 'long' ? '' : '<button type="button" class="btn alt sm" data-add-option>+ Variant</button>'}</fieldset>`;
+}
+
+function drawEditor() {
+  U.$('editor').innerHTML = `<form class="card form" id="lessonForm">
+    <label>Dars nomi <input id="lTitle" value="${U.esc(lesson.title)}" required maxlength="200"></label>
+    <label class="check"><input type="checkbox" id="lFree" ${lesson.is_free_preview ? 'checked' : ''}> Bepul ko'rish mumkin</label>
+    ${lesson.video_url || lesson.text_content ? '<p class="note">Bu darsda eski video yoki matn bor. U o\'quvchiga bloklardan oldin chiqadi.</p>' : ''}
+    <h3>Dars mazmuni</h3>
+    ${lesson.blocks.map(blockHtml).join('')}
+    <div class="btns">${Object.entries(blockNames).map(([k, n]) => `<button type="button" class="btn alt sm" data-add-block="${k}">+ ${n}</button>`).join('')}</div>
+    <h3 style="margin-top:12px">Test</h3>
+    ${lesson.questions.map(questionHtml).join('')}
+    <div class="btns">${Object.entries(kindNames).map(([k, n]) => `<button type="button" class="btn alt sm" data-add-question="${k}">+ ${n}</button>`).join('')}</div>
+    ${lesson.questions.length ? `<div class="two">
+      <label>O'tish balli (%) <input type="number" id="lPass" min="1" max="100" value="${lesson.pass_percent}"></label>
+      <label>Urinishlar soni <input type="number" id="lMax" min="0" max="20" value="${lesson.max_attempts}"><span class="hint">0 = cheksiz</span></label></div>` : ''}
+    <div class="btns"><button class="btn">Darsni saqlash</button><button type="button" class="btn alt" id="dropLesson">Darsni o'chirish</button></div>
+  </form>`;
+}
+
+// Ekrandagi qiymatlarni modelga yig'amiz
+function read() {
+  lesson.title = U.$('lTitle').value;
+  lesson.is_free_preview = U.$('lFree').checked;
+  if (U.$('lPass')) { lesson.pass_percent = U.$('lPass').value; lesson.max_attempts = U.$('lMax').value; }
+  document.querySelectorAll('[data-block]').forEach((el) => el.querySelectorAll('[data-f]').forEach((i) => {
+    lesson.blocks[el.dataset.block][i.dataset.f] = i.value;
+  }));
+  document.querySelectorAll('[data-question]').forEach((el) => {
+    const q = lesson.questions[el.dataset.question];
+    q.text = el.querySelector(':scope > [data-f=text]').value;
+    el.querySelectorAll('[data-option]').forEach((row) => {
+      const o = q.options[row.dataset.option];
+      o.text = row.querySelector('[data-f=text]').value;
+      o.is_correct = !!row.querySelector('[data-f=is_correct]')?.checked;
+      o.pair = row.querySelector('[data-f=pair]')?.value || '';
+    });
+  });
+}
+
+U.$('editor').addEventListener('input', () => { dirty = true; });
+U.$('editor').addEventListener('click', async (event) => {
+  const button = event.target.closest('button');
+  if (!button || button.closest('.btns') && button.type !== 'button') return;
+  const d = button.dataset;
+  if (button.id === 'dropLesson') {
+    if (!confirm(`"${lesson.title}" darsi o'chiriladi. Buni qaytarib bo'lmaydi.`)) return;
+    try { await API.delete(`/courses/lessons/${lesson.id}/update/`); closeLesson(); await loadCourse(); } catch (e) { fail(e); }
+    return;
+  }
+  if (button.type !== 'button') return;
+  read();
+  const block = button.closest('[data-block]')?.dataset.block;
+  const qi = button.closest('[data-question]')?.dataset.question;
+  if (d.addBlock) lesson.blocks.push({ type: d.addBlock, text: '', url: '' });
+  else if (d.addQuestion) lesson.questions.push({ kind: d.addQuestion, text: '', options: Array.from({ length: d.addQuestion === 'long' ? 0 : ['short', 'blank'].includes(d.addQuestion) ? 1 : 2 }, () => ({ text: '', is_correct: false })) });
+  else if ('addOption' in d) lesson.questions[qi].options.push({ text: '', is_correct: false });
+  else if (d.move) {
+    const from = Number(block), to = from + Number(d.move);
+    if (to < 0 || to >= lesson.blocks.length) return;
+    [lesson.blocks[from], lesson.blocks[to]] = [lesson.blocks[to], lesson.blocks[from]];
+  } else if (d.remove === 'blocks') lesson.blocks.splice(block, 1);
+  else if (d.remove === 'questions') lesson.questions.splice(qi, 1);
+  else if (d.remove === 'options') lesson.questions[qi].options.splice(button.closest('[data-option]').dataset.option, 1);
+  else return;
+  dirty = true;
+  drawEditor();
+});
+
+U.$('editor').addEventListener('change', async (event) => {
+  const input = event.target.closest('[data-upload]');
+  if (!input?.files[0]) return;
+  const body = new FormData();
+  body.append('file', input.files[0]);
+  const box = input.closest('[data-block]');
+  try {
+    U.toast('Yuklanmoqda…');
+    const { data } = await API.post('/courses/studio/upload/', body);
+    box.querySelector('[data-f=url]').value = data.url;
+    const label = box.querySelector('[data-f=text]');
+    if (label && !label.value) label.value = data.name;
+    dirty = true;
+    U.toast('Fayl yuklandi');
+  } catch (e) { fail(e); }
+});
+
+U.$('editor').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  read();
+  try {
+    const result = await put(`/courses/studio/lessons/${lesson.id}/`, lesson);
+    dirty = false;
+    U.toast(result.message);
+    await loadCourse();
+  } catch (e) { fail(e); }
+});
+
+U.onSubmit(U.$('info'), async (body) => {
+  if (!body.get('thumbnail')?.size) body.delete('thumbnail');
+  body.set('sequential', U.$('sequential').checked);
+  if (slug) {
+    await API.patch(`${path}/update/`, body);
+    U.toast('Saqlandi');
+    await loadCourse();
+  } else {
+    const { data } = await API.post('/courses/teacher/courses/create/', body);
+    location.href = `/builder.html?slug=${encodeURIComponent(data.slug)}`;
+  }
+});
+U.onSubmit(U.$('addModule'), async (body, form) => {
+  await API.post(`${path}/modules/`, Object.fromEntries(body));
+  form.reset();
+  await loadCourse();
+});
+U.$('publish').onclick = async () => {
+  if (!leave()) return;
+  try {
+    await API.post(`${path}/publish/`, { is_private: course.is_private, require_approval: course.require_approval, max_students: course.max_students });
+    U.toast('Kurs sotuvga chiqdi');
+    await loadCourse();
+  } catch (e) { fail(e); }
+};
+
+(async () => {
+  if (!U.requireAuth('teacher')) return;
+  try {
+    const { data } = await API.get('/courses/categories/');
+    U.$('info').elements.category_id.insertAdjacentHTML('beforeend', data.map((c) => `<option value="${c.id}">${U.esc(c.name)}</option>`).join(''));
+    if (slug) await loadCourse();
+  } catch (e) { fail(e); }
+})();
+</script>
+</body>
+</html>

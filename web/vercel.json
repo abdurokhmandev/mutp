@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "regions": [
+    "fra1"
+  ],
+  "crons": [{ "path": "/api/eslatma", "schedule": "0 4 * * *" }],
+  "buildCommand": "if [ \"$VERCEL_ENV\" = production ]; then npm run db:migrate; fi && npm run build"
+}

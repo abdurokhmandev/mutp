@@ -39,6 +39,7 @@ urlpatterns = [
     path('api/v1/notifications/', include('apps.notifications.urls')),
     path('api/v1/chat/', include('apps.chat.urls')),
     path('api/v1/teacher/', include('apps.teacher.urls')),
+    path('api/v1/shop/', include('apps.shop.urls')),
     path('api/v1/gamification/', include('apps.gamification.urls')),
 
     # Invite endpoints
@@ -70,6 +71,9 @@ frontend_patterns = [
     path('invite.html', TemplateView.as_view(template_name='invite.html'), name='frontend-invite'),
     path('invite/<str:token>/', TemplateView.as_view(template_name='invite.html'), name='frontend-invite-detail'),
     path('onboarding.html', TemplateView.as_view(template_name='onboarding.html'), name='frontend-onboarding'),
+    path('u/<slug:handle>/', TemplateView.as_view(template_name='shop.html'), name='frontend-shop'),
+    path('builder.html', TemplateView.as_view(template_name='builder.html'), name='frontend-builder'),
+    path('learn.html', TemplateView.as_view(template_name='learn.html'), name='frontend-learn'),
     path('404.html', TemplateView.as_view(template_name='404.html'), name='frontend-404'),
 ]
 urlpatterns += frontend_patterns

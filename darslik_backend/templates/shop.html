@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maktab — Ustozxona</title>
+<link rel="stylesheet" href="/assets/css/u.css">
+</head>
+<body>
+<main>
+<section class="sec wrap" id="shop"><p class="mute">Yuklanmoqda…</p></section>
+</main>
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/u.js"></script>
+<script>
+const handle = location.pathname.split('/').filter(Boolean)[1];
+API.get(`/shop/public/${encodeURIComponent(handle)}/`).then(({ data: s }) => {
+  document.title = `${s.name} — Ustozxona`;
+  U.brand(s);
+  U.$('shop').innerHTML = `
+    <div class="hero" id="hero"><div><h1>${U.esc(s.name)}</h1>${s.headline ? `<p>${U.esc(s.headline)}</p>` : ''}</div></div>
+    <div class="schoolbar">${U.logoMark(s)}
+      <div class="grow"><b>${U.esc(s.teacher)}</b><div class="mute">${s.courses.length} kurs · ${s.students} o'quvchi${s.is_verified ? ' · Tasdiqlangan ustoz' : ''}</div></div>
+      ${s.telegram ? `<a class="btn alt" target="_blank" rel="noopener" href="https://t.me/${encodeURIComponent(s.telegram)}">Telegram orqali yozish</a>` : ''}
+    </div>
+    ${s.about ? `<p style="max-width:42rem;margin-bottom:24px;white-space:pre-line">${U.esc(s.about)}</p>` : ''}
+    <h2 style="margin-bottom:16px">Kurslar</h2>
+    <div class="grid">${s.courses.map((c) => U.courseCard(c)).join('')
+      || '<div class="empty">Ustoz hali kurs joylamagan.</div>'}</div>`;
+  if (s.cover) U.$('hero').style.backgroundImage = `linear-gradient(rgb(0 0 0 / .35), rgb(0 0 0 / .35)), url(${JSON.stringify(s.cover)})`;
+  if (s.cover) U.$('hero').style.color = '#fff';
+}).catch((e) => { U.$('shop').innerHTML = `<div class="empty">${U.esc(e.status === 404 ? "Bunday maktab topilmadi. Havolani tekshiring." : e.message)}</div>`; });
+</script>
+</body>
+</html>

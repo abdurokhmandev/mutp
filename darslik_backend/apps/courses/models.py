@@ -102,6 +102,9 @@ class Course(models.Model):
     created_at  = models.DateTimeField(auto_now_add=True)
     updated_at  = models.DateTimeField(auto_now=True)
 
+    # Darslar ketma-ket ochiladi
+    sequential = models.BooleanField(default=False)
+
     class Meta:
         verbose_name = "Kurs"
         verbose_name_plural = "Kurslar"
@@ -219,6 +222,11 @@ class Lesson(models.Model):
     live_scheduled   = models.DateTimeField(null=True, blank=True)
 
     is_free_preview  = models.BooleanField(default=False)
+
+    # Konstruktor: matn, video, audio, rasm, fayl va tugma bloklari
+    blocks           = models.JSONField(default=list, blank=True)
+    pass_percent     = models.PositiveSmallIntegerField(default=70)
+    max_attempts     = models.PositiveSmallIntegerField(default=0)  # 0 = cheksiz
 
     # Homework specifics
     homework_description = models.TextField(blank=True)
@@ -370,6 +378,16 @@ class Certificate(models.Model):
 
 class Question(models.Model):
     """Test savoli"""
+    class Kind(models.TextChoices):
+        SINGLE   = 'single', 'Bitta javob'
+        MULTIPLE = 'multiple', 'Bir nechta javob'
+        SHORT    = 'short', 'Qisqa javob'
+        ORDER    = 'order', 'Tartiblash'
+        MATCH    = 'match', 'Moslashtirish'
+        BLANK    = 'blank', 'Bo\'shliqni to\'ldirish'
+        LONG     = 'long', 'Batafsil javob'
+
+    kind = models.CharField(max_length=10, choices=Kind, default=Kind.SINGLE)
     lesson = models.ForeignKey(Lesson, on_delete=models.CASCADE, related_name='questions', null=True, blank=True)
     homework = models.ForeignKey('Homework', on_delete=models.CASCADE, related_name='questions', null=True, blank=True)
     text = models.TextField()
@@ -389,6 +407,8 @@ class AnswerOption(models.Model):
     question = models.ForeignKey(Question, on_delete=models.CASCADE, related_name='options')
     text = models.CharField(max_length=300)
     is_correct = models.BooleanField(default=False)
+    position = models.PositiveSmallIntegerField(default=0)  # tartiblash savolidagi to'g'ri o'rni
+    pair = models.CharField(max_length=300, blank=True)  # moslashtirishdagi juft
 
     class Meta:
         verbose_name = "Javob varianti"
@@ -403,6 +423,9 @@ class QuizAttempt(models.Model):
     student = models.ForeignKey('users.User', on_delete=models.CASCADE, related_name='quiz_attempts')
     lesson = models.ForeignKey(Lesson, on_delete=models.CASCADE, related_name='quiz_attempts')
     score = models.FloatField()  # foizda, masalan 80.0
+    # Batafsil javobli test ustoz tekshirguncha kutadi
+    pending = models.BooleanField(default=False)
+    review = models.JSONField(default=dict, blank=True)
     completed_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:

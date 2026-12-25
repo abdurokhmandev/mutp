@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dars: Python nima — MUTP</title>
+  <title>Dars: Python nima — Ustozxona</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
   <link rel="stylesheet" href="/assets/css/base.css">
   <style>
@@ -21,7 +21,7 @@
     .nav-left { display: flex; align-items: center; gap: 24px; }
     .back-btn { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 6px; transition: color 0.2s; }
     .back-btn:hover { color: white; }
-    .lesson-title-nav { font-weight: 700; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15px; }
+    .lesson-title-nav { font-weight: 700; font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; }
     
     /* Layout */
     .lesson-layout { display: flex; flex: 1; overflow: hidden; }
@@ -51,7 +51,7 @@
     
     /* Lesson Info below player */
     .lesson-info { background: var(--white); flex: 1; padding: 32px 40px; }
-    .lesson-title-lg { font-size: 24px; font-family: 'Plus Jakarta Sans', sans-serif; margin-bottom: 16px; color: var(--ink); }
+    .lesson-title-lg { font-size: 24px; font-family: 'Bricolage Grotesque', sans-serif; margin-bottom: 16px; color: var(--ink); }
         /* Tabs layout */
     .lesson-tabs { display: flex; gap: 12px; border-bottom: 1px solid var(--border); margin-bottom: 24px; padding-bottom: 8px; }
     .tab-btn { background: none; border: none; padding: 8px 16px; font-size: 14px; font-weight: 600; color: var(--muted); cursor: pointer; border-radius: 8px; transition: all 0.2s; outline: none; }
@@ -100,7 +100,7 @@
     }
     
     /* Quiz & Interactive Styles */
-    .quiz-question-text { font-size: 20px; font-weight: 700; margin-bottom: 24px; text-align: center; font-family: 'Plus Jakarta Sans', sans-serif; }
+    .quiz-question-text { font-size: 20px; font-weight: 700; margin-bottom: 24px; text-align: center; font-family: 'Bricolage Grotesque', sans-serif; }
     .quiz-options-list { display: flex; flex-direction: column; gap: 12px; width: 100%; }
     .quiz-option-card { background: rgba(255,255,255,0.05); border: 2px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 16px 20px; cursor: pointer; display: flex; align-items: center; gap: 12px; transition: all 0.2s; font-size: 15px; font-weight: 600; text-align: left; color: white; width: 100%; outline: none; }
     .quiz-option-card:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.3); }
@@ -153,7 +153,7 @@
       font-size: 16px;
       font-weight: 600;
       color: var(--primary);
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Bricolage Grotesque', sans-serif;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -161,6 +161,7 @@
       z-index: 9999;
     }
   </style>
+  <link rel="stylesheet" href="/assets/css/shell.css">
 </head>
 <body>
   <div id="loadingSpinner">
@@ -199,7 +200,7 @@
         <!-- Text Lesson representation (hidden by default) -->
         <div id="textLessonContainer" style="display:none; width:100%; height:100%; flex-direction:column; align-items:center; justify-content:center; color:white; padding:40px; text-align:center;">
           <i class="ti ti-book" style="font-size: 80px; color: var(--duo-green); margin-bottom: 20px;"></i>
-          <h2 style="font-family:'Plus Jakarta Sans';">Matn dars</h2>
+          <h2 style="font-family:'Bricolage Grotesque';">Matn dars</h2>
           <p style="margin-top: 10px; opacity:0.8; max-width: 500px;">Ushbu dars matnli materiallardan iborat. Quyidagi matnni to'liq o'qib chiqing.</p>
           <button id="completeTextBtn" class="btn" style="background:var(--duo-green); border:none; color:white; padding:12px 24px; border-radius:16px; font-weight:700; cursor:pointer; box-shadow: 0 4px 0 var(--duo-green-dark); margin-top:20px; transition:transform 0.1s; display:flex; align-items:center; gap:8px;">
             <i class="ti ti-checkbox"></i> Darsni tugatdim
@@ -210,7 +211,7 @@
         <div id="quizContainer" style="display:none; width:100%; height:100%; background:var(--ink-2); flex-direction:column; color:white; overflow-y:auto; padding:30px;">
           <!-- Quiz header / progress -->
           <div class="quiz-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 20px; border-bottom:1px solid rgba(255,255,255,0.1); padding-bottom:15px;">
-            <h3 id="quizTitle" style="font-family:'Plus Jakarta Sans'; margin:0; font-size:18px;">Dars yuzasidan test</h3>
+            <h3 id="quizTitle" style="font-family:'Bricolage Grotesque'; margin:0; font-size:18px;">Dars yuzasidan test</h3>
             <span id="quizProgress" style="font-size:14px; font-weight:700; color:var(--duo-green);">Savol: 1/5</span>
           </div>
           <!-- Quiz Body -->
@@ -256,7 +257,7 @@
           <div class="empty-state">📋 Bu darsga uyga vazifa biriktirilmagan.</div>
         </div>
 
-        <div id="tab-discussion" class="tab-pane" style="display:none; font-family:'Plus Jakarta Sans', sans-serif; padding-top:10px;">
+        <div id="tab-discussion" class="tab-pane" style="display:none; font-family:'Bricolage Grotesque', sans-serif; padding-top:10px;">
           <!-- Header -->
           <div class="discussion-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
             <h3 style="font-size:18px; font-weight:700;">Dars muhokamalari</h3>

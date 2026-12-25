@@ -20,9 +20,11 @@ def notify_teacher_quiz(sender, instance, created, **kwargs):
         Notification.objects.create(
             recipient=instance.lesson.module.course.teacher,
             type='quiz_completed',
-            title='Test yakunlandi',
-            message=f'{instance.student.full_name} "{instance.lesson.title}" testini {instance.score:.0f}% bilan tugatdi',
-            link=f'dashboard-teacher.html#students-section'
+            title='Javob tekshirishni kutmoqda' if instance.pending else 'Test yakunlandi',
+            message=(f'{instance.student.full_name} "{instance.lesson.title}" bo\'yicha batafsil javob yubordi'
+                     if instance.pending else
+                     f'{instance.student.full_name} "{instance.lesson.title}" testini {instance.score:.0f}% bilan tugatdi'),
+            link='dashboard-teacher.html#homework' if instance.pending else 'dashboard-teacher.html#students'
         )
 
 @receiver(post_save, sender=HomeworkSubmission)

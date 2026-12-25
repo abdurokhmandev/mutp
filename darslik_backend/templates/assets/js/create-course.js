@@ -926,7 +926,7 @@ const CreateCourse = {
       modalBody.innerHTML = `
         <div style="text-align: center; padding: 16px 0;">
           <div style="font-size: 48px; margin-bottom: 16px;">✅</div>
-          <h3 style="font-family: 'Plus Jakarta Sans'; font-size: 20px; font-weight: 700; margin-bottom: 12px; color: var(--ink);">Kursni nashr etishga tayyormisiz?</h3>
+          <h3 style="font-family: 'Bricolage Grotesque'; font-size: 20px; font-weight: 700; margin-bottom: 12px; color: var(--ink);">Kursni nashr etishga tayyormisiz?</h3>
           <p style="color: var(--muted); font-size: 14px; margin-bottom: 16px;">Kurs katalogda ko'rinadi va har kim yozila oladi.</p>
           <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px; font-size: 13px; font-family: monospace; word-break: break-all; margin-bottom: 24px; color: var(--blue);">
             🔗 Havola avtomatik yaratiladi:<br>
@@ -968,7 +968,7 @@ const CreateCourse = {
           modalBody.innerHTML = `
             <div style="text-align: center; padding: 16px 0;">
               <div style="font-size: 48px; margin-bottom: 16px;">🔗</div>
-              <h3 style="font-family: 'Plus Jakarta Sans'; font-size: 20px; font-weight: 700; margin-bottom: 12px; color: var(--ink);">Taklif havolasi</h3>
+              <h3 style="font-family: 'Bricolage Grotesque'; font-size: 20px; font-weight: 700; margin-bottom: 12px; color: var(--ink);">Taklif havolasi</h3>
               <p style="color: var(--muted); font-size: 14px; margin-bottom: 16px;">
                 Quyidagi havolani o'quvchilarga yuboring ${limitText}:
               </p>
@@ -990,7 +990,7 @@ const CreateCourse = {
           modalBody.innerHTML = `
             <div style="text-align: center; padding: 16px 0;">
               <div style="font-size: 48px; margin-bottom: 16px;">🔒</div>
-              <h3 style="font-family: 'Plus Jakarta Sans'; font-size: 20px; font-weight: 700; margin-bottom: 12px; color: var(--ink);">Taklif havolasi (Tasdiqlash bilan)</h3>
+              <h3 style="font-family: 'Bricolage Grotesque'; font-size: 20px; font-weight: 700; margin-bottom: 12px; color: var(--ink);">Taklif havolasi (Tasdiqlash bilan)</h3>
               <p style="color: var(--muted); font-size: 14px; margin-bottom: 16px;">
                 Quyidagi havolani o'quvchilarga yuboring ${limitText}:
               </p>
@@ -1194,7 +1194,7 @@ const CreateCourse = {
         const inviteUrl = `${window.location.origin}/invite/${activeLink.token}/`;
         document.getElementById('publishSuccess').innerHTML = `
           <div class="publish-success-card" style="background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:16px; margin-top:16px;">
-            <h3 style="font-family:'Plus Jakarta Sans'; margin-bottom:12px;">Taklif havolasi</h3>
+            <h3 style="font-family:'Bricolage Grotesque'; margin-bottom:12px;">Taklif havolasi</h3>
             <div class="invite-url-box" style="display:flex; align-items:center; justify-content:space-between; gap:8px; background:var(--white); border:1px solid var(--border); padding:8px 12px; border-radius:8px;">
               <span style="font-family:monospace; font-size:13px; color:var(--blue); word-break:break-all;">${inviteUrl}</span>
               <button onclick="CreateCourse.copyLink('${inviteUrl}')" class="btn-secondary" style="padding:6px 12px; font-size:13px; flex-shrink:0;">📋 Nusxa olish</button>

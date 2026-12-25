@@ -16,6 +16,7 @@ from .serializers import (
     UserLoginSerializer,
     UserProfileSerializer,
     TeacherProfileSerializer,
+    PublicUserSerializer,
     ChangePasswordSerializer
 )
 from .otp import format_phone, send_otp, verify_otp
@@ -319,7 +320,8 @@ class UserProfileDetailView(APIView):
 
     def get(self, request, id):
         user = get_object_or_404(User, id=id)
-        serializer = UserProfileSerializer(user, context={'request': request})
+        serializer_class = UserProfileSerializer if user == request.user else PublicUserSerializer
+        serializer = serializer_class(user, context={'request': request})
         return success_response(data=serializer.data, message="Foydalanuvchi profili")
 
 

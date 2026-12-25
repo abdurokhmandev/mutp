@@ -1,400 +1,100 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login / Register — MUTP</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
-  <link rel="stylesheet" href="/assets/css/base.css">
-  <style>
-    :root {
-      --duo-green: var(--primary);
-      --duo-green-bg: var(--primary-light);
-      --duo-green-dark: var(--primary-hover);
-    }
-    body { background: var(--surface); display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 20px; margin: 0; }
-    
-    .auth-card { background: var(--white); border-radius: 20px; overflow: hidden; display: flex; max-width: 960px; width: 100%; box-shadow: 0 10px 40px rgba(0,0,0,0.08); }
-    
-    /* Left Side - Branding */
-    .auth-left { background: var(--ink); color: white; padding: 48px; width: 45%; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; }
-    .auth-left-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at top right, rgba(37,99,235,0.2), transparent 60%); z-index: 0; }
-    .auth-left-content { position: relative; z-index: 1; }
-    .auth-logo { display: flex; align-items: center; gap: 8px; font-size: 24px; font-weight: 700; color: white; text-decoration: none; margin-bottom: 64px; font-family: 'Plus Jakarta Sans', sans-serif;}
-    .auth-title { font-size: 32px; font-weight: 700; margin-bottom: 24px; line-height: 1.2; font-family: 'Plus Jakarta Sans', sans-serif;}
-    .auth-benefits { list-style: none; margin-bottom: 64px; }
-    .auth-benefits li { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; font-size: 15px; color: rgba(255,255,255,0.8); }
-    .check-icon { color: var(--green); }
-    
-    .quote-box { background: rgba(255,255,255,0.05); border: 2px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 20px; }
-    .quote-text { font-style: italic; font-size: 14px; color: rgba(255,255,255,0.9); margin-bottom: 12px; }
-    .quote-author { display: flex; align-items: center; gap: 10px; }
-    .q-avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--duo-green); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; }
-    .q-name { font-size: 13px; font-weight: 700; }
-    
-    /* Right Side - Forms */
-    .auth-right { padding: 48px 64px; width: 55%; display: flex; flex-direction: column; justify-content: center; }
-    .tabs { display: flex; gap: 24px; margin-bottom: 32px; border-bottom: 1px solid var(--border); }
-    .tab { padding-bottom: 12px; font-size: 16px; font-weight: 700; color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.2s; }
-    .tab.active { color: var(--duo-green); border-bottom-color: var(--duo-green); }
-    
-    .form-container { display: none; }
-    .form-container.active { display: block; animation: fadeIn 0.3s ease; }
-    
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-    
-    .role-select { display: flex; gap: 12px; margin-bottom: 24px; }
-    .role-card { flex: 1; border: 2px solid var(--border-2); border-radius: 16px; padding: 16px; text-align: center; cursor: pointer; transition: all 0.2s; background: var(--surface); }
-    .role-card.active { border-color: var(--duo-green); background: var(--duo-green-bg); box-shadow: 0 4px 12px rgba(88,204,2,0.1); }
-    .role-icon { font-size: 24px; margin-bottom: 8px; }
-    .role-name { font-size: 14px; font-weight: 700; color: var(--ink); }
-    
-    .pwd-strength { height: 4px; border-radius: 2px; background: var(--border); margin-top: 8px; overflow: hidden; display: flex; }
-    .pwd-bar { height: 100%; transition: width 0.3s, background 0.3s; width: 0; }
-    .pwd-text { font-size: 12px; margin-top: 4px; color: var(--muted); text-align: right; }
-    
-    .btn-full { width: 100%; padding: 12px; font-size: 15px; margin-top: 8px; box-shadow: 0 4px 0 var(--duo-green-dark); }
-    
-    .divider-text { display: flex; align-items: center; text-align: center; margin: 24px 0; color: var(--muted); font-size: 13px; }
-    .divider-text::before, .divider-text::after { content: ''; flex: 1; border-bottom: 1px solid var(--border); }
-    .divider-text span { padding: 0 10px; }
-    
-    .btn-google { background: white; border: 2px solid var(--border-2); color: var(--ink); width: 100%; padding: 12px; border-radius: 16px; font-size: 15px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; transition: background 0.15s; }
-    .btn-google:hover { background: var(--surface-2); }
-
-    /* OTP inputs and structures */
-    .otp-wrap {
-        display: flex;
-        gap: 8px;
-        justify-content: center;
-        margin: 24px 0;
-    }
-    .otp-input {
-        width: 48px;
-        height: 56px;
-        text-align: center;
-        font-size: 22px;
-        font-weight: 550;
-        border: 2px solid var(--border-2, #e2e8f0);
-        border-radius: 12px;
-        background: var(--white);
-        color: var(--ink);
-        outline: none;
-        transition: border-color .15s, box-shadow .15s;
-        caret-color: transparent;
-    }
-    .otp-input:focus {
-        border-color: var(--duo-green);
-        box-shadow: 0 0 0 3px rgba(88,204,2,.1);
-    }
-    .otp-input:not(:placeholder-shown) {
-        border-color: var(--duo-green);
-        background: var(--primary-light);
-    }
-    .error-msg {
-        color: #ef4444;
-        font-size: 13px;
-        text-align: center;
-        margin-top: -12px;
-        margin-bottom: 12px;
-        padding: 8px 12px;
-        background: #fee2e2;
-        border-radius: 8px;
-        display: none;
-    }
-    .bot-instruction {
-        background: var(--surface);
-        border-radius: 12px;
-        padding: 16px;
-        margin: 16px 0;
-        text-align: left;
-    }
-    .instruction-step {
-        display: flex;
-        align-items: flex-start;
-        gap: 12px;
-        padding: 8px 0;
-        font-size: 14px;
-        color: var(--muted);
-        border-bottom: 1px solid var(--border-2, #e2e8f0);
-    }
-    .instruction-step:last-child { border-bottom: none; }
-    .instruction-step .num {
-        width: 22px;
-        height: 22px;
-        background: var(--duo-green);
-        color: #fff;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 12px;
-        font-weight: 600;
-        flex-shrink: 0;
-    }
-    
-    @media(max-width: 900px) {
-      .auth-card { flex-direction: column; }
-      .auth-left { width: 100%; padding: 32px; }
-      .auth-right { width: 100%; padding: 32px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kirish — Ustozxona</title>
+<link rel="stylesheet" href="/assets/css/u.css">
 </head>
 <body>
-<div id="toast-container"></div>
-
-  <div class="auth-card">
-    <div class="auth-left">
-      <div class="auth-left-bg"></div>
-      <div class="auth-left-content">
-        <a href="index.html" class="auth-logo"><span class="logo-dot" style="background:white;"></span> MUTP</a>
-        <h1 class="auth-title">O'zbekistonning ta'lim kelajagiga xush kelibsiz</h1>
-        <ul class="auth-benefits">
-          <li><i class="ti ti-check check-icon"></i> 340+ sifatli video kurslar</li>
-          <li><i class="ti ti-check check-icon"></i> Eng yaxshi ustozlar bilan ishlash</li>
-          <li><i class="ti ti-check check-icon"></i> Rasmiy sertifikatlar</li>
-        </ul>
-      </div>
-    </div>
-    
-    <div class="auth-right">
-      <!-- QADAM 0: Tizimga kirish (Telefon + Parol) -->
-      <div class="auth-step" id="step0">
-        <h2 style="font-size: 24px; font-weight: 700; margin-bottom: 8px; font-family: 'Plus Jakarta Sans', sans-serif;">Tizimga kirish</h2>
-        <p style="color: var(--muted); font-size: 14px; margin-bottom: 24px;">Telefon raqamingiz va parolingizni kiriting.</p>
-
-        <!-- Telefon input -->
-        <div class="form-group" style="margin-bottom: 16px;">
-          <label class="form-label" style="font-weight: 600; margin-bottom: 8px; display: block;">Telefon raqamingiz</label>
-          <div class="phone-input-wrap" style="display: flex; align-items: center; border: 2px solid var(--border-2); border-radius: 12px; overflow: hidden; transition: border-color 0.15s; background: var(--white);">
-            <span class="phone-prefix" style="padding: 12px 14px; background: var(--surface); font-size: 15px; font-weight: 600; color: var(--ink); border-right: 2px solid var(--border-2); white-space: nowrap;">🇺🇿 +998</span>
-            <input type="tel" id="loginPhoneInput" placeholder="90 123 45 67" maxlength="12" style="flex: 1; padding: 12px 14px; border: none; outline: none; font-size: 16px; letter-spacing: 0.05em; background: transparent; color: var(--ink);">
-          </div>
-        </div>
-
-        <!-- Parol input -->
-        <div class="form-group" style="margin-bottom: 20px;">
-          <label class="form-label" style="font-weight: 600; margin-bottom: 8px; display: block;">Parol</label>
-          <input type="password" id="loginPasswordInput" placeholder="Parolingizni kiriting" style="width: 100%; padding: 12px 14px; border: 2px solid var(--border-2); border-radius: 12px; font-size: 15px; outline: none; background: var(--white); color: var(--ink); box-sizing: border-box;">
-        </div>
-
-        <button id="loginBtn" onclick="auth.login()" class="btn-primary btn-full" style="width: 100%; padding: 12px; border-radius: 16px; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 0 var(--duo-green-dark); margin-bottom: 16px;">
-          🔑 Kirish
-        </button>
-
-        <p class="auth-footer-text" style="text-align: center; margin-top: 16px; font-size: 13px; color: var(--muted);">
-          Akkauntingiz yo'qmi? <a href="#" onclick="auth.goToStep(1)" style="color: var(--duo-green); font-weight: 600; text-decoration: none;">Ro'yxatdan o'tish (OTP)</a>
-        </p>
-      </div>
-
-      <!-- QADAM 1: Telefon raqam -->
-      <div class="auth-step" id="step1" style="display: none;">
-        <h2 style="font-size: 24px; font-weight: 700; margin-bottom: 8px; font-family: 'Plus Jakarta Sans', sans-serif;">Ro'yxatdan o'tish</h2>
-        <p style="color: var(--muted); font-size: 14px; margin-bottom: 24px;">Telefon raqamingizni kiriting — tasdiqlash kodi Telegram bot orqali yuboriladi.</p>
-
-        <!-- Telefon input -->
-        <div class="form-group">
-          <label class="form-label" style="font-weight: 600; margin-bottom: 8px; display: block;">Telefon raqamingiz</label>
-          <div class="phone-input-wrap" style="display: flex; align-items: center; border: 2px solid var(--border-2); border-radius: 12px; overflow: hidden; margin-bottom: 20px; transition: border-color 0.15s; background: var(--white);">
-            <span class="phone-prefix" style="padding: 12px 14px; background: var(--surface); font-size: 15px; font-weight: 600; color: var(--ink); border-right: 2px solid var(--border-2); white-space: nowrap;">🇺🇿 +998</span>
-            <input type="tel" id="phoneInput" placeholder="90 123 45 67" maxlength="12" style="flex: 1; padding: 12px 14px; border: none; outline: none; font-size: 16px; letter-spacing: 0.05em; background: transparent; color: var(--ink);">
-          </div>
-        </div>
-
-        <button id="sendOtpBtn" onclick="auth.sendOTP()" class="btn-primary btn-full" style="width: 100%; padding: 12px; border-radius: 16px; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 0 var(--duo-green-dark);">
-          📲 Telegram orqali kod olish
-        </button>
-
-        <p class="auth-footer-text" style="text-align: center; margin-top: 16px; font-size: 13px; color: var(--muted);">
-          Akkauntingiz bormi? <a href="#" onclick="auth.goToStep(0)" style="color: var(--duo-green); font-weight: 600; text-decoration: none;">Tizimga kirish</a>
-        </p>
-      </div>
-
-      <!-- QADAM 2: Botga o'tish -->
-      <div class="auth-step" id="step2" style="display: none;">
-        <h2 style="font-size: 24px; font-weight: 700; margin-bottom: 8px; font-family: 'Plus Jakarta Sans', sans-serif;">Telegram botga o'ting</h2>
-        
-        <div class="bot-instruction">
-          <div class="instruction-step">
-            <span class="num">1</span>
-            <span>Quyidagi tugmani bosib botga o'ting</span>
-          </div>
-          <div class="instruction-step">
-            <span class="num">2</span>
-            <span>Botda <b>/start</b> bosing</span>
-          </div>
-          <div class="instruction-step">
-            <span class="num">3</span>
-            <span><b>"📱 Raqamimni yuborish"</b> tugmasini bosing</span>
-          </div>
-          <div class="instruction-step">
-            <span class="num">4</span>
-            <span>Bot sizga 6 xonali kod beradi</span>
-          </div>
-        </div>
-
-        <button id="botBtn" onclick="auth.openBot()" class="btn-primary btn-full" style="width: 100%; padding: 12px; border-radius: 16px; font-size: 15px; font-weight: 700; cursor: pointer; background: #2BA5E0; box-shadow: 0 4px 0 #1B82B5; display: inline-flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 16px;">
-          <i class="ti ti-brand-telegram"></i> 🤖 @EduUzBot ga o'tish
-        </button>
-
-        <button id="gotCodeBtn" onclick="auth.goToStep(3)" class="btn-primary btn-full" style="width: 100%; padding: 12px; border-radius: 16px; font-size: 15px; font-weight: 700; cursor: pointer; display: none; box-shadow: 0 4px 0 var(--duo-green-dark); margin-bottom: 16px;">
-          Kodni oldim →
-        </button>
-
-        <!-- Qayta yuborish -->
-        <div class="resend-wrap" style="text-align: center; margin-top: 12px; font-size: 13px; color: var(--muted);">
-          <button id="resendBtn" onclick="auth.resendOTP()" style="background: none; border: none; color: var(--duo-green); font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: underline; padding: 0;" disabled>
-            🔄 Qayta yuborish <span id="timerDisplay"></span>
-          </button>
-        </div>
-      </div>
-
-      <!-- QADAM 3: Kodni kiritish -->
-      <div class="auth-step" id="step3" style="display: none;">
-        <button class="back-btn" onclick="auth.goToStep(2)" style="background: none; border: none; color: var(--duo-green); font-size: 14px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 4px; padding: 0; margin-bottom: 24px;">
-          <i class="ti ti-arrow-left"></i> Orqaga
-        </button>
-        <h2 style="font-size: 24px; font-weight: 700; margin-bottom: 8px; font-family: 'Plus Jakarta Sans', sans-serif;">Kodni kiriting</h2>
-        <p style="color: var(--muted); font-size: 14px; margin-bottom: 24px;">
-          Telegram botdan kelgan 6 xonali kod
-        </p>
-
-        <!-- OTP 6 ta alohida input -->
-        <div class="otp-wrap" id="otpWrap">
-          <input class="otp-input" type="tel" maxlength="1" inputmode="numeric" placeholder="">
-          <input class="otp-input" type="tel" maxlength="1" inputmode="numeric" placeholder="">
-          <input class="otp-input" type="tel" maxlength="1" inputmode="numeric" placeholder="">
-          <input class="otp-input" type="tel" maxlength="1" inputmode="numeric" placeholder="">
-          <input class="otp-input" type="tel" maxlength="1" inputmode="numeric" placeholder="">
-          <input class="otp-input" type="tel" maxlength="1" inputmode="numeric" placeholder="">
-        </div>
-
-        <div id="otpError" class="error-msg">
-          <!-- Xato xabari shu yerda chiqadi -->
-        </div>
-
-        <button id="verifyBtn" onclick="auth.verifyOTP()" class="btn-primary btn-full" style="width: 100%; padding: 12px; border-radius: 16px; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 0 var(--duo-green-dark);" disabled>
-          ✅ Tasdiqlash
-        </button>
-
-        <div style="display: flex; justify-content: space-between; margin-top: 16px;">
-          <button onclick="auth.goToStep(2)" style="background: none; border: none; color: var(--muted); font-size: 13px; cursor: pointer; text-decoration: underline;">← Orqaga</button>
-          <button id="resendBtn3" onclick="auth.resendOTP()" style="background: none; border: none; color: var(--duo-green); font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: underline;">🔄 Yangi kod olish</button>
-        </div>
-      </div>
-
-      <!-- QADAM 4: Profil -->
-      <div class="auth-step" id="step4" style="display: none;">
-        <h2 style="font-size: 24px; font-weight: 700; margin-bottom: 8px; font-family: 'Plus Jakarta Sans', sans-serif;">Profilni yakunlash</h2>
-        <p style="color: var(--muted); font-size: 14px; margin-bottom: 24px;">Profilingizni yaratish uchun quyidagi ma'lumotlarni to'ldiring.</p>
-
-        <div class="form-group" style="margin-bottom: 16px;">
-          <label class="form-label" style="font-weight: 600; margin-bottom: 8px; display: block;">Ismingiz</label>
-          <input type="text" id="firstName" placeholder="Ism" style="width: 100%; padding: 12px 14px; border: 2px solid var(--border-2); border-radius: 12px; font-size: 15px; outline: none; background: var(--white); color: var(--ink);">
-        </div>
-
-        <div class="form-group" style="margin-bottom: 20px;">
-          <label class="form-label" style="font-weight: 600; margin-bottom: 8px; display: block;">Familiyangiz</label>
-          <input type="text" id="lastName" placeholder="Familiya" style="width: 100%; padding: 12px 14px; border: 2px solid var(--border-2); border-radius: 12px; font-size: 15px; outline: none; background: var(--white); color: var(--ink);">
-        </div>
-
-        <div class="form-group" style="margin-bottom: 20px;">
-          <label class="form-label" style="font-weight: 600; margin-bottom: 8px; display: block;">Yangi Parol</label>
-          <input type="password" id="newPassword" placeholder="Parol yarating" style="width: 100%; padding: 12px 14px; border: 2px solid var(--border-2); border-radius: 12px; font-size: 15px; outline: none; background: var(--white); color: var(--ink); box-sizing: border-box;">
-        </div>
-
-        <label class="form-label" style="font-weight: 600; margin-bottom: 8px; display: block;">Rolingiz</label>
-        <div class="role-cards" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px;">
-          <div class="role-card active" onclick="selectRole('student')" data-role="student" id="roleCardStudent" style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 16px 12px; border: 2px solid var(--border-2); border-radius: 12px; cursor: pointer; transition: all 0.15s; text-align: center; background: var(--surface);">
-            <i class="ti ti-book" style="font-size: 28px; color: var(--primary);"></i>
-            <span class="role-title" style="font-size: 14px; font-weight: 700; color: var(--ink);">O'quvchi</span>
-          </div>
-          <div class="role-card" onclick="selectRole('teacher')" data-role="teacher" id="roleCardTeacher" style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 16px 12px; border: 2px solid var(--border-2); border-radius: 12px; cursor: pointer; transition: all 0.15s; text-align: center; background: var(--surface);">
-            <i class="ti ti-school" style="font-size: 28px; color: var(--primary);"></i>
-            <span class="role-title" style="font-size: 14px; font-weight: 700; color: var(--ink);">O'qituvchi</span>
-          </div>
-        </div>
-
-        <!-- Extra fields for Teacher (initially hidden) -->
-        <div id="teacherExtraFields" style="display: none; text-align: left;">
-          <div class="form-group" style="margin-bottom: 16px;">
-            <label class="form-label" style="font-weight: 600; margin-bottom: 8px; display: block;">Yashash joyingiz (Manzilingiz)</label>
-            <input type="text" id="addressInput" placeholder="Masalan: Toshkent sh., Chilonzor t." style="width: 100%; padding: 12px 14px; border: 2px solid var(--border-2); border-radius: 12px; font-size: 15px; outline: none; background: var(--white); color: var(--ink); box-sizing: border-box;">
-          </div>
-
-          <div class="form-group" style="margin-bottom: 16px;">
-            <label class="form-label" style="font-weight: 600; margin-bottom: 8px; display: block;">Kasbingiz / Mutaxassisligingiz</label>
-            <input type="text" id="specializationInput" placeholder="Masalan: Matematika o'qituvchisi" style="width: 100%; padding: 12px 14px; border: 2px solid var(--border-2); border-radius: 12px; font-size: 15px; outline: none; background: var(--white); color: var(--ink); box-sizing: border-box;">
-          </div>
-
-          <div class="form-group" style="margin-bottom: 16px;">
-            <label class="form-label" style="font-weight: 600; margin-bottom: 8px; display: block;">Qiziqishlaringiz</label>
-            <input type="text" id="interestsInput" placeholder="Masalan: Dasturlash, Fizika, Robototexnika" style="width: 100%; padding: 12px 14px; border: 2px solid var(--border-2); border-radius: 12px; font-size: 15px; outline: none; background: var(--white); color: var(--ink); box-sizing: border-box;">
-          </div>
-
-          <div class="form-group" style="margin-bottom: 16px;">
-            <label class="form-label" style="font-weight: 600; margin-bottom: 8px; display: block;">Ushbu saytni qayerdan topdingiz?</label>
-            <input type="text" id="foundSourceInput" placeholder="Masalan: Telegram kanal, do'stimdan, Google" style="width: 100%; padding: 12px 14px; border: 2px solid var(--border-2); border-radius: 12px; font-size: 15px; outline: none; background: var(--white); color: var(--ink); box-sizing: border-box;">
-          </div>
-
-          <div class="form-group" style="margin-bottom: 20px;">
-            <label class="form-label" style="font-weight: 600; margin-bottom: 8px; display: block;">Plastik kartangiz (To'lovlarni qabul qilish uchun)</label>
-            <input type="text" id="bankCardInput" placeholder="8600 0000 0000 0000" maxlength="19" style="width: 100%; padding: 12px 14px; border: 2px solid var(--border-2); border-radius: 12px; font-size: 15px; outline: none; background: var(--white); color: var(--ink); box-sizing: border-box;">
-          </div>
-        </div>
-
-        <button onclick="auth.completeProfile()" class="btn-primary btn-full" style="width: 100%; padding: 12px; border-radius: 16px; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 0 var(--duo-green-dark);">
-          Davom etish →
-        </button>
-      </div>
-    </div>
+<main>
+<section class="sec narrow" style="max-width:460px">
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tabLogin" aria-selected="true">Kirish</button>
+    <button role="tab" id="tabRegister" aria-selected="false">Ro'yxatdan o'tish</button>
   </div>
+  <form id="login" class="card form">
+    <h2>Xush kelibsiz</h2>
+    <label>Telefon raqam <input name="phone" type="tel" autocomplete="tel" placeholder="90 123 45 67" required></label>
+    <label>Parol <input name="password" type="password" autocomplete="current-password" required></label>
+    <button class="btn">Kirish</button>
+    <span class="hint">Parolni unutdingizmi? "Ro'yxatdan o'tish" orqali raqamingizga kod oling.</span>
+  </form>
+  <form id="phone" class="card form" hidden>
+    <h2>Raqamingiz</h2>
+    <label>Telefon raqam <input name="phone" type="tel" autocomplete="tel" placeholder="90 123 45 67" required></label>
+    <button class="btn">Kod olish</button>
+  </form>
+  <form id="code" class="card form" hidden>
+    <h2>Kodni kiriting</h2>
+    <p>Telegram botni oching va 6 xonali kodni oling.</p>
+    <a class="btn alt" id="bot" target="_blank" rel="noopener">Telegram botni ochish</a>
+    <label>Kod <input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label>
+    <button class="btn">Tasdiqlash</button>
+  </form>
+  <form id="profile" class="card form" hidden>
+    <h2>O'zingizni tanishtiring</h2>
+    <label>Men <select name="role"><option value="student">O'quvchiman</option><option value="teacher">Ustozman</option></select></label>
+    <div class="two"><label>Ism <input name="first_name" required></label><label>Familiya <input name="last_name" required></label></div>
+    <label>Yangi parol <input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+    <label id="spec">Nimadan dars berasiz? <input name="specialization"></label>
+    <button class="btn">Boshlash</button>
+  </form>
+</section>
+</main>
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/u.js"></script>
+<script>
+const steps = ['login', 'phone', 'code', 'profile'];
+const show = (name) => {
+  steps.forEach((s) => { U.$(s).hidden = s !== name; });
+  U.$('tabLogin').setAttribute('aria-selected', name === 'login');
+  U.$('tabRegister').setAttribute('aria-selected', name !== 'login');
+};
+U.$('tabLogin').onclick = () => show('login');
+U.$('tabRegister').onclick = () => show('phone');
 
-  <style>
-    /* Shake Keyframes for invalid OTP error */
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-6px); }
-      75% { transform: translateX(6px); }
-    }
-    .otp-wrap.shake {
-      animation: shake 0.4s ease;
-    }
-    .role-card.selected, .role-card.active {
-      border-color: var(--duo-green) !important;
-      background: var(--duo-green-bg) !important;
-      box-shadow: 0 4px 12px rgba(88,204,2,0.1);
-    }
-  </style>
+const role = U.$('profile').elements.role;
+if (U.param('role') === 'teacher') role.value = 'teacher';
+const syncRole = () => { U.$('spec').hidden = role.value !== 'teacher'; };
+role.onchange = syncRole;
+syncRole();
 
-  <script src="/assets/js/toast.js"></script>
-  <script src="/assets/js/config.js"></script>
-  <script src="/assets/js/api.js"></script>
-  <script src="/assets/js/auth.js?v=2"></script>
-  <script src="/assets/js/animations.js"></script>
-  <script>
-    function selectRole(role) {
-      document.querySelectorAll('#step4 .role-card').forEach(card => card.classList.remove('active', 'selected'));
-      const target = document.getElementById(role === 'student' ? 'roleCardStudent' : 'roleCardTeacher');
-      if (target) {
-        target.classList.add('active', 'selected');
-      }
-      const extraEl = document.getElementById('teacherExtraFields');
-      if (extraEl) {
-        extraEl.style.display = role === 'teacher' ? 'block' : 'none';
-      }
-    }
+function done(user) {
+  const stored = U.safeNext(localStorage.getItem('redirect_after_login'));
+  localStorage.removeItem('redirect_after_login');
+  const next = U.param('next') === 'chat' ? '/chat.html' : U.safeNext(U.param('next'));
+  location.href = next || stored || U.home(user);
+}
 
-    document.getElementById('bankCardInput')?.addEventListener('input', (e) => {
-      let v = e.target.value.replace(/\D/g, '').slice(0, 16);
-      let parts = [];
-      for (let i = 0; i < v.length; i += 4) {
-        parts.push(v.slice(i, i + 4));
-      }
-      e.target.value = parts.join(' ');
-    });
-  </script>
+let phone;
+U.onSubmit(U.$('login'), async (form) => {
+  const { data } = await API.post('/auth/login/', Object.fromEntries(form));
+  API.setTokens(data.access, data.refresh);
+  U.remember(data.user);
+  done(data.user);
+});
+U.onSubmit(U.$('phone'), async (form) => {
+  const { data } = await API.post('/auth/send-otp/', { phone: form.get('phone') });
+  phone = data.phone;
+  U.$('bot').href = data.bot_url;
+  show('code');
+});
+U.onSubmit(U.$('code'), async (form) => {
+  const { data } = await API.post('/auth/verify-otp/', { phone, code: form.get('code') });
+  API.setTokens(data.access, data.refresh);
+  U.remember(data.user);
+  if (data.user.is_new || !data.user.profile_complete) show('profile');
+  else done(data.user);
+});
+U.onSubmit(U.$('profile'), async (form) => {
+  await API.post('/auth/register-complete/', Object.fromEntries(form));
+  const { data } = await API.get('/auth/profile/');
+  U.remember(data);
+  done(data);
+});
+if (U.param('tab') === 'register') show('phone');
+</script>
 </body>
 </html>

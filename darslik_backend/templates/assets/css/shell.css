@@ -1,0 +1,56 @@
+/* Ilova qobig'i: chap menyu, ustozning o'ng paneli, telefonda pastki menyu.
+   Eski sahifalar (base.css) ham shu faylni ulab, bir xil ko'rinadi. */
+@import url('https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap');
+
+html:root {
+  --accent: #2f5bea; --on-accent: #fff; --ok: #24873f;
+  --ink: #14161c; --mute: #646a78; --paper: #fff; --wash: #f5f6f8; --line: #e5e7ed;
+  --font: 'Onest', system-ui, sans-serif;
+  --primary: var(--accent); --primary-hover: color-mix(in srgb, var(--accent) 82%, #000);
+  --primary-light: color-mix(in srgb, var(--accent) 8%, #fff); --primary-mid: color-mix(in srgb, var(--accent) 18%, #fff);
+  --primary-text: var(--accent); --f-sans: var(--font); --surface: var(--wash);
+}
+html body, html body :is(h1, h2, h3, h4, button, input, select, textarea) { font-family: var(--font); }
+
+.x-side { position: fixed; inset: 0 auto 0 0; width: 232px; background: var(--paper); border-right: 1px solid var(--line);
+  padding: 16px 12px; display: flex; flex-direction: column; gap: 4px; overflow-y: auto; z-index: 60; }
+.x-rail { position: fixed; inset: 0 0 0 auto; width: 84px; background: #22242d; padding: 14px 8px; display: flex;
+  flex-direction: column; gap: 6px; overflow-y: auto; z-index: 60; }
+.x-brand { display: flex; align-items: center; gap: 10px; padding: 4px 8px 18px; font: 800 1.1rem var(--font); color: var(--ink);
+  text-decoration: none; min-width: 0; }
+.x-brand span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.x-logo { flex: none; width: 34px; height: 34px; border-radius: 10px; background: var(--accent); color: var(--on-accent);
+  display: grid; place-items: center; font-weight: 800; object-fit: cover; }
+.x-link { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; color: var(--mute);
+  text-decoration: none; font: 500 .95rem var(--font); background: none; border: 0; width: 100%; cursor: pointer; text-align: left; }
+.x-link:hover { background: var(--wash); color: var(--ink); }
+.x-link[aria-current=page] { background: color-mix(in srgb, var(--accent) 10%, #fff); color: var(--accent); font-weight: 600; }
+.x-link svg, .x-rail svg, .x-bar svg { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8;
+  stroke-linecap: round; stroke-linejoin: round; }
+.x-badge { margin-left: auto; min-width: 20px; padding: 0 6px; border-radius: 99px; background: #e5484d; color: #fff;
+  font: 600 .75rem/20px var(--font); text-align: center; }
+.x-rail a { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 2px; border-radius: 10px;
+  color: #a9adbb; text-decoration: none; font: 500 .68rem var(--font); text-align: center; }
+.x-rail a:hover { background: #2f323d; color: #fff; }
+.x-rail a[aria-current=page] { background: var(--accent); color: var(--on-accent); }
+.x-bar, .x-mtop { display: none; }
+body.x-app { padding-left: 232px !important; }
+body.x-teacher { padding-right: 84px !important; }
+.x-hide-old { display: none !important; }
+
+@media (max-width: 900px) {
+  .x-side { transform: translateX(-105%); transition: transform .2s; box-shadow: 0 0 40px rgb(0 0 0 / .2); width: 264px; }
+  body.x-open .x-side { transform: none; }
+  .x-rail { display: none; }
+  body.x-app { padding-left: 0 !important; padding-right: 0 !important; padding-bottom: 64px !important; }
+  .x-bar { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; position: fixed; inset: auto 0 0 0; height: 64px;
+    background: var(--paper); border-top: 1px solid var(--line); z-index: 55; }
+  .x-bar a, .x-bar button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    color: var(--mute); text-decoration: none; font: 500 .7rem var(--font); background: none; border: 0; cursor: pointer; }
+  .x-bar [aria-current=page] { color: var(--accent); }
+}
+.x-manage { display: none; }
+@media (max-width: 900px) { .x-manage { display: block; border-top: 1px solid var(--line); margin-top: 8px; padding-top: 8px; } }
+
+body.x-app > nav.nav { display: none; }
+@media (max-width: 900px) { body.x-app .chat-app { height: calc(100vh - 64px); } }

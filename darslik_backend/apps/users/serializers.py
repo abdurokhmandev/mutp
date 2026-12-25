@@ -148,8 +148,25 @@ class UserProfileSerializer(serializers.ModelSerializer):
 
 
 
+class PublicUserSerializer(serializers.ModelSerializer):
+    """Boshqa foydalanuvchiga ko'rsatsa bo'ladigan maydonlar: kontakt va karta yo'q."""
+    full_name = serializers.CharField(read_only=True)
+    avatar = serializers.SerializerMethodField()
+
+    class Meta:
+        model = User
+        fields = ['id', 'full_name', 'first_name', 'last_name', 'avatar', 'bio',
+                  'role', 'is_verified', 'xp', 'level']
+
+    def get_avatar(self, obj):
+        if not obj.avatar:
+            return None
+        request = self.context.get('request')
+        return request.build_absolute_uri(obj.avatar.url) if request else obj.avatar.url
+
+
 class TeacherProfileSerializer(serializers.ModelSerializer):
-    user_details = UserProfileSerializer(source='user', read_only=True)
+    user_details = PublicUserSerializer(source='user', read_only=True)
     average_rating = serializers.FloatField(read_only=True)
     total_students = serializers.IntegerField(read_only=True)
     courses_count = serializers.SerializerMethodField()
@@ -158,9 +175,9 @@ class TeacherProfileSerializer(serializers.ModelSerializer):
         model = TeacherProfile
         fields = [
             'id', 'user_details', 'specialization', 'experience_years',
-            'average_rating', 'total_students', 'courses_count', 'total_earnings', 'pending_payout', 'bank_card'
+            'average_rating', 'total_students', 'courses_count'
         ]
-        read_only_fields = ['id', 'total_earnings', 'pending_payout']
+        read_only_fields = ['id']
 
     def get_courses_count(self, obj):
         from apps.courses.models import Course

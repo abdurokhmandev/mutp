@@ -1,6 +1,23 @@
 from rest_framework.permissions import BasePermission, SAFE_METHODS
 
 
+def locked_ids(enrollment):
+    """Ketma-ket kursda hali ochilmagan darslar."""
+    from apps.courses.models import Lesson, LessonProgress
+    if not enrollment.course.sequential:
+        return set()
+    ids = list(Lesson.objects.filter(module__course=enrollment.course)
+               .order_by('module__order', 'module_id', 'order').values_list('id', flat=True))
+    done = set(LessonProgress.objects.filter(enrollment=enrollment, is_completed=True)
+               .values_list('lesson_id', flat=True))
+    first_open = next((n for n, pk in enumerate(ids) if pk not in done), len(ids))
+    return set(ids[first_open + 1:]) - done
+
+
+def is_locked(enrollment, lesson):
+    return not lesson.is_free_preview and lesson.id in locked_ids(enrollment)
+
+
 class IsTeacher(BasePermission):
     """Faqat o'qituvchilar"""
     message = "Bu amalni faqat o'qituvchilar bajarishi mumkin."
@@ -68,10 +85,13 @@ class IsEnrolledStudent(BasePermission):
             return True
 
         from apps.courses.models import Enrollment
-        return Enrollment.objects.filter(
-            student=request.user,
-            course=course
-        ).exists()
+        enrollment = Enrollment.objects.filter(student=request.user, course=course).first()
+        if not enrollment:
+            return False
+        if hasattr(obj, 'module') and is_locked(enrollment, obj):
+            self.message = "Avval oldingi darsni tugating."
+            return False
+        return True
 
 
 # Alias class to maintain compatibility with Prompt 3 specifications

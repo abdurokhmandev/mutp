@@ -105,7 +105,7 @@ const LessonPage = {
 
   render() {
     const l = this.lesson;
-    document.title = `${l.title} | MUTP`;
+    document.title = `${l.title} | Ustozxona`;
 
     const navTitle = document.querySelector('.lesson-title-nav');
     if (navTitle && this.course) navTitle.textContent = this.course.title;
@@ -183,7 +183,7 @@ const LessonPage = {
     const nextBtn = document.getElementById('nextBtn');
     if (next && nextBtn) {
       nextBtn.onclick = () => {
-        window.location.href = `/lesson.html?id=${next.id}&slug=${this.course?.slug || ''}`;
+        window.location.href = `/learn.html?id=${next.id}`;
       };
     }
 
@@ -268,7 +268,7 @@ const LessonPage = {
         textContainer.style.display = 'flex';
         textContainer.innerHTML = `
           <i class="ti ti-help" style="font-size: 80px; color: var(--primary); margin-bottom: 20px;"></i>
-          <h2 style="font-family:'Plus Jakarta Sans';">Dars Testi</h2>
+          <h2 style="font-family:'Bricolage Grotesque';">Dars Testi</h2>
           <p style="margin-top: 10px; opacity:0.8; max-width: 500px;">Ushbu dars testdan iborat. Darsni tamomlash uchun pastdagi "Uyga vazifa" tabiga o'tib savollarga javob bering.</p>
         `;
       }
@@ -279,7 +279,7 @@ const LessonPage = {
         textContainer.innerHTML = `
           <div class="homework-banner">
             <span style="font-size:48px;">📝</span>
-            <h3 style="font-family:'Plus Jakarta Sans'; margin: 8px 0;">${lesson.title}</h3>
+            <h3 style="font-family:'Bricolage Grotesque'; margin: 8px 0;">${lesson.title}</h3>
             <p style="font-size: 14px; opacity:0.9; max-width: 500px; margin-bottom: 12px;">${lesson.homework_description || "Vazifa tasviri kiritilmagan."}</p>
             ${lesson.homework_deadline_days ? `<span class="deadline-badge">⏰ ${lesson.homework_deadline_days} kun ichida</span>` : ''}
             <div style="margin-top: 12px;">
@@ -528,7 +528,7 @@ const LessonPage = {
         const duration = this.formatSidebarDuration(lesson.duration_seconds);
         html += `
           <div class="sidebar-lesson ${statusClass}" data-lesson-id="${lesson.id}"
-               onclick="window.location.href='lesson.html?id=${lesson.id}&slug=${this.course.slug}'">
+               onclick="window.location.href='/learn.html?id=${lesson.id}'">
             <span class="sidebar-lesson-icon">${statusIcon}</span>
             <span class="sidebar-lesson-title">${lesson.title}</span>
             <span class="sidebar-lesson-duration">${duration}</span>

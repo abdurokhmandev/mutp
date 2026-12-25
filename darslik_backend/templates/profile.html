@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Profilim — MUTP</title>
+  <title>Profilim — Ustozxona</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
   <link rel="stylesheet" href="/assets/css/base.css">
   <style>
     body { background: var(--surface); }
     
-    .profile-cover { height: 160px; background: linear-gradient(135deg, #58CC02, #89E219); position: relative; }
+    .profile-cover { height: 160px; background: var(--accent); position: relative; }
     
     .profile-container { max-width: 1000px; margin: 0 auto; padding: 0 40px; position: relative; }
     
     .profile-header { display: flex; justify-content: space-between; align-items: flex-end; margin-top: -40px; margin-bottom: 32px; }
     .avatar-wrapper { position: relative; }
     .profile-avatar { width: 100px; height: 100px; border-radius: 50%; border: 4px solid var(--white); background: var(--duo-green-light); display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 700; color: var(--duo-green-dark); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
-    .profile-name { font-size: 28px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; margin-top: 12px; margin-bottom: 4px; color: var(--ink); }
+    .profile-name { font-size: 28px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; margin-top: 12px; margin-bottom: 4px; color: var(--ink); }
     .role-badge { display: inline-block; padding: 4px 12px; background: var(--purple-light); color: var(--purple); border-radius: 99px; font-size: 13px; font-weight: 700; }
     
     .profile-layout { display: flex; gap: 40px; margin-bottom: 64px; }
@@ -48,7 +48,7 @@
     .modal-card { background: var(--white); border-radius: 16px; width: 100%; max-width: 500px; padding: 32px; box-shadow: 0 20px 40px rgba(0,0,0,0.2); transform: translateY(20px); transition: transform 0.3s; }
     .modal-overlay.active .modal-card { transform: translateY(0); }
     .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
-    .modal-title { font-size: 20px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; }
+    .modal-title { font-size: 20px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; }
     
     @media(max-width: 768px) {
       .profile-layout { flex-direction: column; }
@@ -57,11 +57,12 @@
       .profile-container { padding: 0 20px; }
     }
   </style>
+  <link rel="stylesheet" href="/assets/css/shell.css">
 </head>
 <body>
 
   <nav class="nav">
-    <a class="nav-logo" href="index.html"><span class="logo-dot"></span>MUTP</a>
+    <a class="nav-logo" href="index.html"><span class="logo-dot"></span>Ustozxona</a>
     <div class="nav-links">
       <a href="courses.html">Kurslar</a>
       <a href="#" id="dashboardLink">Kabinetim</a>
@@ -97,7 +98,7 @@
         
         <div class="info-list">
           <div class="info-item"><i class="ti ti-mail"></i> <span data-profile-email>—</span></div>
-          <div class="info-item"><i class="ti ti-calendar"></i> MUTP a'zosi</div>
+          <div class="info-item"><i class="ti ti-calendar"></i> Ustozxona a'zosi</div>
           <div class="info-item"><i class="ti ti-books"></i> 3 ta kursda o'qiydi</div>
         </div>
       </aside>
@@ -109,7 +110,7 @@
           <div class="tab">Sertifikatlar (2)</div>
         </div>
         
-        <h3 style="font-family:'Plus Jakarta Sans'; margin-bottom:16px;">Mening kurslarim</h3>
+        <h3 style="font-family:'Bricolage Grotesque'; margin-bottom:16px;">Mening kurslarim</h3>
         <div class="p-courses-grid">
           <p style="color:var(--muted)">Yuklanmoqda...</p>
         </div>
@@ -170,9 +171,9 @@
 
   <footer class="footer">
     <div class="footer-col" style="max-width: 280px;">
-      <a href="index.html" class="footer-logo" style="text-decoration:none;"><span class="logo-dot"></span> MUTP</a>
+      <a href="index.html" class="footer-logo" style="text-decoration:none;"><span class="logo-dot"></span> Ustozxona</a>
     </div>
-    <div class="footer-bottom"><span>© 2025 MUTP.</span></div>
+    <div class="footer-bottom"><span>© 2025 Ustozxona.</span></div>
   </footer>
 
   <script src="/assets/js/toast.js"></script>
@@ -183,5 +184,6 @@
   <script src="/assets/js/courses.js"></script>
   <script src="/assets/js/animations.js"></script>
   <script src="/assets/js/profile.js"></script>
+<script src="/assets/js/u.js"></script>
 </body>
 </html>
